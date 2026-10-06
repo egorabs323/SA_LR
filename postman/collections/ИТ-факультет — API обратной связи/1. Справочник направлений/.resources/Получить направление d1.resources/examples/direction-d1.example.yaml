@@ -1,0 +1,21 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/programs/d1"
+  method: GET
+  headers:
+    - key: x-mock-response-name
+      value: direction-d1
+      description: Выбирает соответствующий пример ответа на Mock Server. Не является серверной проверкой.
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "id": "d1",
+        "name": "Прикладная информатика"
+      }
+order: 1000

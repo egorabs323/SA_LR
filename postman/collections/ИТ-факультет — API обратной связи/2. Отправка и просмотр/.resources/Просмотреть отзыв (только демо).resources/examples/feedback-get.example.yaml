@@ -1,0 +1,35 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/feedback/{{feedbackId}}"
+  method: GET
+  headers:
+    - key: x-mock-response-name
+      value: feedback-get
+      description: Выбирает соответствующий пример ответа на Mock Server. Не является серверной проверкой.
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "id": "fb-0001",
+        "directionId": "d1",
+        "course": 3,
+        "isMaster": false,
+        "studyMode": "очная",
+        "fio": null,
+        "nps": 8,
+        "npsCategory": "нейтрал",
+        "ratings": {
+          "courseContent": 5,
+          "teaching": 4,
+          "practice": 4,
+          "materials": 5,
+          "teacherFeedback": 3
+        },
+        "improvements": "Добавить больше практических заданий"
+      }
+order: 1000

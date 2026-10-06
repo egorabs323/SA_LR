@@ -1,0 +1,48 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/feedback"
+  method: POST
+  headers:
+    - key: Content-Type
+      value: application/json
+    - key: x-mock-response-name
+      value: feedback-critic
+      description: Выбирает соответствующий пример ответа на Mock Server. Не является серверной проверкой.
+  body:
+    type: json
+    content: |-
+      {
+        "directionId": "d1",
+        "course": 3,
+        "isMaster": false,
+        "studyMode": "очная",
+        "fio": null,
+        "consent": false,
+        "nps": 6,
+        "ratings": {
+          "courseContent": 5,
+          "teaching": 4,
+          "practice": 4,
+          "materials": 5,
+          "teacherFeedback": 3
+        },
+        "improvements": "Добавить больше практических заданий"
+      }
+response:
+  statusCode: 201
+  statusText: Created
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "id": "fb-0003",
+        "message": "Ответ сохранён",
+        "npsCategory": "критик",
+        "notification": {
+          "id": "mail-0003",
+          "status": "simulated"
+        }
+      }
+order: 1000

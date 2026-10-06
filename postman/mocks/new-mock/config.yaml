@@ -1,0 +1,15 @@
+id: 01a110c4-6d02-715b-9ffa-e9d6c4a1cd95
+version: 1
+name: New Mock
+slug: new-mock-c589b
+enableSession: true
+protocol: http
+port: 4500
+autoRestartOnChange: true
+logging:
+  level: verbose
+  showBody: true
+scenarios:
+  - name: default
+    path: ./default.js
+    default: true

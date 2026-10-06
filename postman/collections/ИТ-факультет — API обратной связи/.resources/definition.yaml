@@ -1,0 +1,5 @@
+$kind: collection
+description: Проект API по ЛР1. Mock Server возвращает заранее подготовленные Examples. Не выполняет проверку входа, сохранение ответов в Яндекс.Таблицу и рассылку почты. Установите baseUrl на реальный адрес созданного в Postman Mock Server.
+variables:
+  baseUrl: https://REPLACE-WITH-MOCK-URL.mock.pstmn.io
+  feedbackId: fb-0001

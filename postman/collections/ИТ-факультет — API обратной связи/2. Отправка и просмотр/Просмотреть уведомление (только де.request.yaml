@@ -1,0 +1,21 @@
+$kind: http-request
+name: Просмотреть уведомление (только демо)
+description: Учебный пример по варианту 3. Для выбора ответа Mock Server используется x-mock-response-name. Это предзаписанный Example, а не настоящая валидация или сохранение данных.
+url: "{{baseUrl}}/api/feedback/{{feedbackId}}/notification"
+method: GET
+headers:
+  - key: x-mock-response-name
+    value: notification-get
+    description: Выбирает соответствующий пример ответа на Mock Server. Не является серверной проверкой.
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Статус соответствует заданному примеру", function () {
+          pm.response.to.have.status(200);
+      });
+      pm.test("Ответ имеет формат JSON", function () {
+          pm.response.json();
+      });
+    language: text/javascript
+examples: ./.resources/Просмотреть уведомление (только де.resources/examples
+order: 5000

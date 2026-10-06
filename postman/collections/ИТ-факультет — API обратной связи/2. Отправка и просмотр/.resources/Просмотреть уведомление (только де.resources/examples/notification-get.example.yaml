@@ -1,0 +1,25 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/feedback/{{feedbackId}}/notification"
+  method: GET
+  headers:
+    - key: x-mock-response-name
+      value: notification-get
+      description: Выбирает соответствующий пример ответа на Mock Server. Не является серверной проверкой.
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "feedbackId": "fb-0001",
+        "notification": {
+          "id": "mail-0001",
+          "status": "simulated",
+          "message": "Пример уведомления, реальное письмо не отправляется"
+        }
+      }
+order: 1000

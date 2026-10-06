@@ -1,0 +1,42 @@
+$kind: http-request
+description: Учебный пример по варианту 3. Для выбора ответа Mock Server используется x-mock-response-name. Это предзаписанный Example, а не настоящая валидация или сохранение данных.
+url: "{{baseUrl}}/api/feedback"
+method: POST
+headers:
+  - key: Content-Type
+    value: application/json
+  - key: x-mock-response-name
+    value: feedback-anonymous
+    description: Выбирает соответствующий пример ответа на Mock Server. Не является серверной проверкой.
+body:
+  type: json
+  content: |-
+    {
+      "directionId": "d1",
+      "course": 3,
+      "isMaster": false,
+      "studyMode": "очная",
+      "fio": null,
+      "consent": false,
+      "nps": 8,
+      "ratings": {
+        "courseContent": 5,
+        "teaching": 4,
+        "practice": 4,
+        "materials": 5,
+        "teacherFeedback": 3
+      },
+      "improvements": "Добавить больше практических заданий"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Статус соответствует заданному примеру", function () {
+          pm.response.to.have.status(201);
+      });
+      pm.test("Ответ имеет формат JSON", function () {
+          pm.response.json();
+      });
+    language: text/javascript
+examples: ./.resources/Отправить анонимный отзыв.resources/examples
+order: 1000
