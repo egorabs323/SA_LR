@@ -1,0 +1,45 @@
+$kind: http-request
+description: Фильтры объединяются логическим И. Отсутствующий фильтр не ограничивает выборку. Данные в учебном mock представлены статическим Example.
+url: "{{baseUrl}}/feedback-responses?limit=20&offset=0&sort=-created_at"
+method: GET
+headers:
+  - key: Accept
+    value: application/json
+  - key: x-mock-response-name
+    value: feedback-list-200
+    description: Выбор статического Example; не является серверной валидацией.
+queryParams:
+  - key: status_id
+    value: "1"
+    disabled: true
+  - key: category_id
+    value: "1"
+    disabled: true
+  - key: priority_id
+    value: "1"
+    disabled: true
+  - key: direction_id
+    value: "1"
+    disabled: true
+  - key: assigned_employee_id
+    value: "1"
+    disabled: true
+  - key: limit
+    value: "20"
+    disabled: false
+  - key: offset
+    value: "0"
+    disabled: false
+  - key: sort
+    value: -created_at
+    disabled: false
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("HTTP 200", function () { pm.response.to.have.status(200); });
+      pm.test("Ответ является JSON", function () { pm.response.json(); });
+      pm.test("JSON Content-Type", function () { pm.expect(pm.response.headers.get("Content-Type")).to.include("application/json"); });
+      pm.test("Ответ содержит items", function () { pm.expect(pm.response.json().items).to.be.an("array"); });
+    language: text/javascript
+order: 1000
+examples: ./.resources/01 GET Получить список отзывов.resources/examples

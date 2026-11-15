@@ -1,0 +1,110 @@
+$kind: http-example
+name: feedback-get-200
+request:
+  url: https://api.example.com/api/v1/feedback-responses/101
+  method: GET
+  headers:
+    - key: Accept
+      value: application/json
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    - key: Content-Type
+      value: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "id": 101,
+        "public_number": "FB-2026-000101",
+        "status": {
+          "id": 2,
+          "code": "in_review",
+          "name": "На рассмотрении"
+        },
+        "category": {
+          "id": 1,
+          "code": "education",
+          "name": "Образовательная программа"
+        },
+        "priority": {
+          "id": 1,
+          "code": "normal",
+          "name": "Обычный"
+        },
+        "direction": {
+          "id": 1,
+          "code": "09.03.03",
+          "name": "Прикладная информатика"
+        },
+        "course": {
+          "id": 3,
+          "code": "course_3",
+          "name": "3 курс"
+        },
+        "study_form": {
+          "id": 1,
+          "code": "full_time",
+          "name": "Очная"
+        },
+        "is_master": false,
+        "respondent": null,
+        "nps": 8,
+        "nps_category": {
+          "id": 2,
+          "code": "passive",
+          "name": "Нейтрал"
+        },
+        "ratings": [
+          {
+            "criterion": {
+              "id": 1,
+              "code": "content",
+              "name": "Содержание дисциплин"
+            },
+            "value": 5
+          },
+          {
+            "criterion": {
+              "id": 2,
+              "code": "teaching",
+              "name": "Качество преподавания"
+            },
+            "value": 4
+          },
+          {
+            "criterion": {
+              "id": 3,
+              "code": "practice",
+              "name": "Практическая направленность"
+            },
+            "value": 4
+          },
+          {
+            "criterion": {
+              "id": 4,
+              "code": "materials",
+              "name": "Доступность материалов"
+            },
+            "value": 5
+          },
+          {
+            "criterion": {
+              "id": 5,
+              "code": "feedback",
+              "name": "Обратная связь преподавателей"
+            },
+            "value": 3
+          }
+        ],
+        "improvements": "Добавить больше практических занятий",
+        "assigned_employee": {
+          "id": 1,
+          "code": "EMP-001",
+          "name": "Сотрудник кафедры"
+        },
+        "created_at": "2026-11-15T03:00:00Z",
+        "updated_at": "2026-11-15T03:05:00Z"
+      }
+order: 1000

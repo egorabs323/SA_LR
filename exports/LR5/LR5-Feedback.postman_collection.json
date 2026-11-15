@@ -1,0 +1,1434 @@
+{
+  "item": [
+    {
+      "id": "f0ad0fa2-d1e3-4f1a-90d3-61853973298c",
+      "name": "01 GET Получить список отзывов",
+      "request": {
+        "name": "Получить список отзывов",
+        "description": {
+          "content": "Фильтры объединяются логическим И. Отсутствующий фильтр не ограничивает выборку. Данные в учебном mock представлены статическим Example.",
+          "type": "text/plain"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/feedback-responses?limit=20&offset=0&sort=-created_at",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "feedback-responses"
+          ],
+          "query": [
+            {
+              "key": "status_id",
+              "value": "1",
+              "disabled": true
+            },
+            {
+              "key": "category_id",
+              "value": "1",
+              "disabled": true
+            },
+            {
+              "key": "priority_id",
+              "value": "1",
+              "disabled": true
+            },
+            {
+              "key": "direction_id",
+              "value": "1",
+              "disabled": true
+            },
+            {
+              "key": "assigned_employee_id",
+              "value": "1",
+              "disabled": true
+            },
+            {
+              "key": "limit",
+              "value": "20",
+              "disabled": false
+            },
+            {
+              "key": "offset",
+              "value": "0",
+              "disabled": false
+            },
+            {
+              "key": "sort",
+              "value": "-created_at",
+              "disabled": false
+            }
+          ]
+        },
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "x-mock-response-name",
+            "value": "feedback-list-200",
+            "description": "Выбор статического Example; не является серверной валидацией."
+          }
+        ],
+        "method": "GET"
+      },
+      "response": [
+        {
+          "name": "feedback-list-200",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "https://api.example.com/api/v1/feedback-responses"
+          },
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"items\": [\n    {\n      \"id\": 101,\n      \"public_number\": \"FB-2026-000101\",\n      \"status\": {\n        \"id\": 2,\n        \"code\": \"in_review\",\n        \"name\": \"На рассмотрении\"\n      },\n      \"category\": {\n        \"id\": 1,\n        \"code\": \"education\",\n        \"name\": \"Образовательная программа\"\n      },\n      \"priority\": {\n        \"id\": 1,\n        \"code\": \"normal\",\n        \"name\": \"Обычный\"\n      },\n      \"direction\": {\n        \"id\": 1,\n        \"code\": \"09.03.03\",\n        \"name\": \"Прикладная информатика\"\n      },\n      \"course\": {\n        \"id\": 3,\n        \"code\": \"course_3\",\n        \"name\": \"3 курс\"\n      },\n      \"study_form\": {\n        \"id\": 1,\n        \"code\": \"full_time\",\n        \"name\": \"Очная\"\n      },\n      \"is_master\": false,\n      \"respondent\": null,\n      \"nps\": 8,\n      \"nps_category\": {\n        \"id\": 2,\n        \"code\": \"passive\",\n        \"name\": \"Нейтрал\"\n      },\n      \"ratings\": [\n        {\n          \"criterion\": {\n            \"id\": 1,\n            \"code\": \"content\",\n            \"name\": \"Содержание дисциплин\"\n          },\n          \"value\": 5\n        },\n        {\n          \"criterion\": {\n            \"id\": 2,\n            \"code\": \"teaching\",\n            \"name\": \"Качество преподавания\"\n          },\n          \"value\": 4\n        },\n        {\n          \"criterion\": {\n            \"id\": 3,\n            \"code\": \"practice\",\n            \"name\": \"Практическая направленность\"\n          },\n          \"value\": 4\n        },\n        {\n          \"criterion\": {\n            \"id\": 4,\n            \"code\": \"materials\",\n            \"name\": \"Доступность материалов\"\n          },\n          \"value\": 5\n        },\n        {\n          \"criterion\": {\n            \"id\": 5,\n            \"code\": \"feedback\",\n            \"name\": \"Обратная связь преподавателей\"\n          },\n          \"value\": 3\n        }\n      ],\n      \"improvements\": \"Добавить больше практических занятий\",\n      \"assigned_employee\": {\n        \"id\": 1,\n        \"code\": \"EMP-001\",\n        \"name\": \"Сотрудник кафедры\"\n      },\n      \"created_at\": \"2026-11-15T03:00:00Z\",\n      \"updated_at\": \"2026-11-15T03:05:00Z\"\n    }\n  ],\n  \"total\": 1,\n  \"limit\": 20,\n  \"offset\": 0\n}"
+        }
+      ],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "pm.test(\"Ответ является JSON\", function () { pm.response.json(); });",
+              "pm.test(\"JSON Content-Type\", function () { pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\"); });",
+              "pm.test(\"Ответ содержит items\", function () { pm.expect(pm.response.json().items).to.be.an(\"array\"); });"
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      }
+    },
+    {
+      "id": "8f1d377a-7729-4c73-b6b9-d0dd1d5a4970",
+      "name": "02 POST Создать отзыв",
+      "request": {
+        "name": "Создать отзыв",
+        "description": {},
+        "url": {
+          "raw": "{{baseUrl}}/feedback-responses",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "feedback-responses"
+          ]
+        },
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "x-mock-response-name",
+            "value": "feedback-create-201",
+            "description": "Выбор статического Example; не является серверной валидацией."
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "method": "POST",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"direction_id\": 1,\n  \"course_id\": 3,\n  \"study_form_id\": 1,\n  \"is_master\": false,\n  \"category_id\": 1,\n  \"priority_id\": 1,\n  \"fio\": null,\n  \"consent_pd\": false,\n  \"nps\": 8,\n  \"ratings\": [\n    {\n      \"criterion_id\": 1,\n      \"value\": 5\n    },\n    {\n      \"criterion_id\": 2,\n      \"value\": 4\n    },\n    {\n      \"criterion_id\": 3,\n      \"value\": 4\n    },\n    {\n      \"criterion_id\": 4,\n      \"value\": 5\n    },\n    {\n      \"criterion_id\": 5,\n      \"value\": 3\n    }\n  ],\n  \"improvements\": \"Добавить больше практических занятий\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": [
+        {
+          "name": "feedback-create-201",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "https://api.example.com/api/v1/feedback-responses",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"direction_id\": 1,\n  \"course_id\": 3,\n  \"study_form_id\": 1,\n  \"is_master\": false,\n  \"category_id\": 1,\n  \"priority_id\": 1,\n  \"fio\": null,\n  \"consent_pd\": false,\n  \"nps\": 8,\n  \"ratings\": [\n    {\n      \"criterion_id\": 1,\n      \"value\": 5\n    },\n    {\n      \"criterion_id\": 2,\n      \"value\": 4\n    },\n    {\n      \"criterion_id\": 3,\n      \"value\": 4\n    },\n    {\n      \"criterion_id\": 4,\n      \"value\": 5\n    },\n    {\n      \"criterion_id\": 5,\n      \"value\": 3\n    }\n  ],\n  \"improvements\": \"Добавить больше практических занятий\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "Created",
+          "code": 201,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Location",
+              "value": "/api/v1/feedback-responses/102"
+            }
+          ],
+          "body": "{\n  \"id\": 102,\n  \"public_number\": \"FB-2026-000102\",\n  \"status\": {\n    \"id\": 1,\n    \"code\": \"new\",\n    \"name\": \"Новый\"\n  },\n  \"category\": {\n    \"id\": 1,\n    \"code\": \"education\",\n    \"name\": \"Образовательная программа\"\n  },\n  \"priority\": {\n    \"id\": 1,\n    \"code\": \"normal\",\n    \"name\": \"Обычный\"\n  },\n  \"direction\": {\n    \"id\": 1,\n    \"code\": \"09.03.03\",\n    \"name\": \"Прикладная информатика\"\n  },\n  \"course\": {\n    \"id\": 3,\n    \"code\": \"course_3\",\n    \"name\": \"3 курс\"\n  },\n  \"study_form\": {\n    \"id\": 1,\n    \"code\": \"full_time\",\n    \"name\": \"Очная\"\n  },\n  \"is_master\": false,\n  \"respondent\": null,\n  \"nps\": 8,\n  \"nps_category\": {\n    \"id\": 2,\n    \"code\": \"passive\",\n    \"name\": \"Нейтрал\"\n  },\n  \"ratings\": [\n    {\n      \"criterion\": {\n        \"id\": 1,\n        \"code\": \"content\",\n        \"name\": \"Содержание дисциплин\"\n      },\n      \"value\": 5\n    },\n    {\n      \"criterion\": {\n        \"id\": 2,\n        \"code\": \"teaching\",\n        \"name\": \"Качество преподавания\"\n      },\n      \"value\": 4\n    },\n    {\n      \"criterion\": {\n        \"id\": 3,\n        \"code\": \"practice\",\n        \"name\": \"Практическая направленность\"\n      },\n      \"value\": 4\n    },\n    {\n      \"criterion\": {\n        \"id\": 4,\n        \"code\": \"materials\",\n        \"name\": \"Доступность материалов\"\n      },\n      \"value\": 5\n    },\n    {\n      \"criterion\": {\n        \"id\": 5,\n        \"code\": \"feedback\",\n        \"name\": \"Обратная связь преподавателей\"\n      },\n      \"value\": 3\n    }\n  ],\n  \"improvements\": \"Добавить больше практических занятий\",\n  \"assigned_employee\": null,\n  \"created_at\": \"2026-11-15T03:10:00Z\",\n  \"updated_at\": \"2026-11-15T03:10:00Z\"\n}"
+        },
+        {
+          "name": "feedback-create-422",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "https://api.example.com/api/v1/feedback-responses",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"direction_id\": 1,\n  \"course_id\": 3,\n  \"study_form_id\": 1,\n  \"is_master\": false,\n  \"category_id\": 1,\n  \"priority_id\": 1,\n  \"fio\": null,\n  \"consent_pd\": false,\n  \"nps\": 11,\n  \"ratings\": [\n    {\n      \"criterion_id\": 1,\n      \"value\": 5\n    },\n    {\n      \"criterion_id\": 2,\n      \"value\": 4\n    },\n    {\n      \"criterion_id\": 3,\n      \"value\": 4\n    },\n    {\n      \"criterion_id\": 4,\n      \"value\": 5\n    },\n    {\n      \"criterion_id\": 5,\n      \"value\": 3\n    }\n  ],\n  \"improvements\": \"Добавить больше практических занятий\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "Unprocessable Entity",
+          "code": 422,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"code\": \"VALIDATION_ERROR\",\n  \"message\": \"Переданные данные не прошли проверку.\",\n  \"errors\": [\n    {\n      \"field\": \"nps\",\n      \"message\": \"Допустимо целое число от 0 до 10.\"\n    }\n  ]\n}"
+        }
+      ],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", function () { pm.response.to.have.status(201); });",
+              "pm.test(\"Ответ является JSON\", function () { pm.response.json(); });",
+              "pm.test(\"JSON Content-Type\", function () { pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\"); });",
+              "pm.test(\"Получен объект отзыва\", function () { pm.expect(pm.response.json()).to.include.all.keys(\"id\", \"status\", \"ratings\"); });"
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      }
+    },
+    {
+      "id": "4bb98326-b333-40d7-8e82-19efeac21069",
+      "name": "03 GET Получить отзыв по id",
+      "request": {
+        "name": "Получить отзыв по id",
+        "description": {},
+        "url": {
+          "raw": "{{baseUrl}}/feedback-responses/:id",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "feedback-responses",
+            ":id"
+          ],
+          "variable": [
+            {
+              "key": "id",
+              "value": "{{feedbackId}}",
+              "description": "Path-параметр id существующего отзыва из Example."
+            }
+          ]
+        },
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "x-mock-response-name",
+            "value": "feedback-get-200",
+            "description": "Выбор статического Example; не является серверной валидацией."
+          }
+        ],
+        "method": "GET"
+      },
+      "response": [
+        {
+          "name": "feedback-get-200",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "https://api.example.com/api/v1/feedback-responses/101"
+          },
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"id\": 101,\n  \"public_number\": \"FB-2026-000101\",\n  \"status\": {\n    \"id\": 2,\n    \"code\": \"in_review\",\n    \"name\": \"На рассмотрении\"\n  },\n  \"category\": {\n    \"id\": 1,\n    \"code\": \"education\",\n    \"name\": \"Образовательная программа\"\n  },\n  \"priority\": {\n    \"id\": 1,\n    \"code\": \"normal\",\n    \"name\": \"Обычный\"\n  },\n  \"direction\": {\n    \"id\": 1,\n    \"code\": \"09.03.03\",\n    \"name\": \"Прикладная информатика\"\n  },\n  \"course\": {\n    \"id\": 3,\n    \"code\": \"course_3\",\n    \"name\": \"3 курс\"\n  },\n  \"study_form\": {\n    \"id\": 1,\n    \"code\": \"full_time\",\n    \"name\": \"Очная\"\n  },\n  \"is_master\": false,\n  \"respondent\": null,\n  \"nps\": 8,\n  \"nps_category\": {\n    \"id\": 2,\n    \"code\": \"passive\",\n    \"name\": \"Нейтрал\"\n  },\n  \"ratings\": [\n    {\n      \"criterion\": {\n        \"id\": 1,\n        \"code\": \"content\",\n        \"name\": \"Содержание дисциплин\"\n      },\n      \"value\": 5\n    },\n    {\n      \"criterion\": {\n        \"id\": 2,\n        \"code\": \"teaching\",\n        \"name\": \"Качество преподавания\"\n      },\n      \"value\": 4\n    },\n    {\n      \"criterion\": {\n        \"id\": 3,\n        \"code\": \"practice\",\n        \"name\": \"Практическая направленность\"\n      },\n      \"value\": 4\n    },\n    {\n      \"criterion\": {\n        \"id\": 4,\n        \"code\": \"materials\",\n        \"name\": \"Доступность материалов\"\n      },\n      \"value\": 5\n    },\n    {\n      \"criterion\": {\n        \"id\": 5,\n        \"code\": \"feedback\",\n        \"name\": \"Обратная связь преподавателей\"\n      },\n      \"value\": 3\n    }\n  ],\n  \"improvements\": \"Добавить больше практических занятий\",\n  \"assigned_employee\": {\n    \"id\": 1,\n    \"code\": \"EMP-001\",\n    \"name\": \"Сотрудник кафедры\"\n  },\n  \"created_at\": \"2026-11-15T03:00:00Z\",\n  \"updated_at\": \"2026-11-15T03:05:00Z\"\n}"
+        },
+        {
+          "name": "feedback-get-404",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "https://api.example.com/api/v1/feedback-responses/101"
+          },
+          "status": "Not Found",
+          "code": 404,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"code\": \"NOT_FOUND\",\n  \"message\": \"Отзыв не найден.\",\n  \"errors\": []\n}"
+        }
+      ],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "pm.test(\"Ответ является JSON\", function () { pm.response.json(); });",
+              "pm.test(\"JSON Content-Type\", function () { pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\"); });",
+              "pm.test(\"Получен объект отзыва\", function () { pm.expect(pm.response.json()).to.include.all.keys(\"id\", \"status\", \"ratings\"); });"
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      }
+    },
+    {
+      "id": "6e5c8b2c-98e9-49c3-b661-d63cea80d805",
+      "name": "04 PATCH Изменить отзыв",
+      "request": {
+        "name": "Изменить отзыв",
+        "description": {},
+        "url": {
+          "raw": "{{baseUrl}}/feedback-responses/:id",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "feedback-responses",
+            ":id"
+          ],
+          "variable": [
+            {
+              "key": "id",
+              "value": "{{feedbackId}}",
+              "description": "Path-параметр id существующего отзыва из Example."
+            }
+          ]
+        },
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "x-mock-response-name",
+            "value": "feedback-patch-200",
+            "description": "Выбор статического Example; не является серверной валидацией."
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "method": "PATCH",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status_id\": 3,\n  \"priority_id\": 2,\n  \"assigned_employee_id\": 1\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": [
+        {
+          "name": "feedback-patch-200",
+          "originalRequest": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "https://api.example.com/api/v1/feedback-responses/101",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status_id\": 3,\n  \"priority_id\": 2,\n  \"assigned_employee_id\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"id\": 101,\n  \"public_number\": \"FB-2026-000101\",\n  \"status\": {\n    \"id\": 3,\n    \"code\": \"closed\",\n    \"name\": \"Обработан\"\n  },\n  \"category\": {\n    \"id\": 1,\n    \"code\": \"education\",\n    \"name\": \"Образовательная программа\"\n  },\n  \"priority\": {\n    \"id\": 2,\n    \"code\": \"high\",\n    \"name\": \"Повышенный\"\n  },\n  \"direction\": {\n    \"id\": 1,\n    \"code\": \"09.03.03\",\n    \"name\": \"Прикладная информатика\"\n  },\n  \"course\": {\n    \"id\": 3,\n    \"code\": \"course_3\",\n    \"name\": \"3 курс\"\n  },\n  \"study_form\": {\n    \"id\": 1,\n    \"code\": \"full_time\",\n    \"name\": \"Очная\"\n  },\n  \"is_master\": false,\n  \"respondent\": null,\n  \"nps\": 8,\n  \"nps_category\": {\n    \"id\": 2,\n    \"code\": \"passive\",\n    \"name\": \"Нейтрал\"\n  },\n  \"ratings\": [\n    {\n      \"criterion\": {\n        \"id\": 1,\n        \"code\": \"content\",\n        \"name\": \"Содержание дисциплин\"\n      },\n      \"value\": 5\n    },\n    {\n      \"criterion\": {\n        \"id\": 2,\n        \"code\": \"teaching\",\n        \"name\": \"Качество преподавания\"\n      },\n      \"value\": 4\n    },\n    {\n      \"criterion\": {\n        \"id\": 3,\n        \"code\": \"practice\",\n        \"name\": \"Практическая направленность\"\n      },\n      \"value\": 4\n    },\n    {\n      \"criterion\": {\n        \"id\": 4,\n        \"code\": \"materials\",\n        \"name\": \"Доступность материалов\"\n      },\n      \"value\": 5\n    },\n    {\n      \"criterion\": {\n        \"id\": 5,\n        \"code\": \"feedback\",\n        \"name\": \"Обратная связь преподавателей\"\n      },\n      \"value\": 3\n    }\n  ],\n  \"improvements\": \"Добавить больше практических занятий\",\n  \"assigned_employee\": {\n    \"id\": 1,\n    \"code\": \"EMP-001\",\n    \"name\": \"Сотрудник кафедры\"\n  },\n  \"created_at\": \"2026-11-15T03:00:00Z\",\n  \"updated_at\": \"2026-11-15T03:15:00Z\"\n}"
+        }
+      ],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "pm.test(\"Ответ является JSON\", function () { pm.response.json(); });",
+              "pm.test(\"JSON Content-Type\", function () { pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\"); });",
+              "pm.test(\"Получен объект отзыва\", function () { pm.expect(pm.response.json()).to.include.all.keys(\"id\", \"status\", \"ratings\"); });"
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      }
+    },
+    {
+      "id": "286a5a32-6aa1-495f-88d9-1d719cb67c21",
+      "name": "05 GET Получить сотрудников для назначения отзыва",
+      "request": {
+        "name": "Получить сотрудников для назначения отзыва",
+        "description": {},
+        "url": {
+          "raw": "{{baseUrl}}/employees?limit=20&offset=0",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "employees"
+          ],
+          "query": [
+            {
+              "key": "role_id",
+              "value": "1",
+              "disabled": true
+            },
+            {
+              "key": "is_active",
+              "value": "true",
+              "disabled": true
+            },
+            {
+              "key": "limit",
+              "value": "20",
+              "disabled": false
+            },
+            {
+              "key": "offset",
+              "value": "0",
+              "disabled": false
+            }
+          ]
+        },
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "x-mock-response-name",
+            "value": "employees-list-200",
+            "description": "Выбор статического Example; не является серверной валидацией."
+          }
+        ],
+        "method": "GET"
+      },
+      "response": [
+        {
+          "name": "employees-list-200",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "https://api.example.com/api/v1/employees"
+          },
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"items\": [\n    {\n      \"id\": 1,\n      \"code\": \"EMP-001\",\n      \"name\": \"Сотрудник кафедры\",\n      \"role\": {\n        \"id\": 1,\n        \"code\": \"reviewer\",\n        \"name\": \"Сотрудник кафедры\"\n      },\n      \"is_active\": true\n    }\n  ],\n  \"total\": 1,\n  \"limit\": 20,\n  \"offset\": 0\n}"
+        }
+      ],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "pm.test(\"Ответ является JSON\", function () { pm.response.json(); });",
+              "pm.test(\"JSON Content-Type\", function () { pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\"); });",
+              "pm.test(\"Ответ содержит items\", function () { pm.expect(pm.response.json().items).to.be.an(\"array\"); });"
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      }
+    },
+    {
+      "id": "24db429d-865d-47d6-bec8-cfc89e53b100",
+      "name": "06 GET Статусы отзывов",
+      "request": {
+        "name": "Статусы отзывов",
+        "description": {},
+        "url": {
+          "raw": "{{baseUrl}}/dictionaries/feedback-statuses",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "dictionaries",
+            "feedback-statuses"
+          ],
+          "query": [
+            {
+              "key": "is_active",
+              "value": "true",
+              "disabled": true
+            }
+          ]
+        },
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "x-mock-response-name",
+            "value": "feedback-statuses-200",
+            "description": "Выбор статического Example; не является серверной валидацией."
+          }
+        ],
+        "method": "GET"
+      },
+      "response": [
+        {
+          "name": "feedback-statuses-200",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "https://api.example.com/api/v1/dictionaries/feedback-statuses"
+          },
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"items\": [\n    {\n      \"id\": 1,\n      \"code\": \"new\",\n      \"name\": \"Новый\",\n      \"is_active\": true\n    },\n    {\n      \"id\": 2,\n      \"code\": \"in_review\",\n      \"name\": \"На рассмотрении\",\n      \"is_active\": true\n    },\n    {\n      \"id\": 3,\n      \"code\": \"closed\",\n      \"name\": \"Обработан\",\n      \"is_active\": true\n    }\n  ]\n}"
+        }
+      ],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "pm.test(\"Ответ является JSON\", function () { pm.response.json(); });",
+              "pm.test(\"JSON Content-Type\", function () { pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\"); });",
+              "pm.test(\"Ответ содержит items\", function () { pm.expect(pm.response.json().items).to.be.an(\"array\"); });"
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      }
+    },
+    {
+      "id": "3d48440a-16f8-4bec-9032-d8ce43388eb2",
+      "name": "07 GET Категории отзывов",
+      "request": {
+        "name": "Категории отзывов",
+        "description": {},
+        "url": {
+          "raw": "{{baseUrl}}/dictionaries/feedback-categories",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "dictionaries",
+            "feedback-categories"
+          ],
+          "query": [
+            {
+              "key": "is_active",
+              "value": "true",
+              "disabled": true
+            }
+          ]
+        },
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "x-mock-response-name",
+            "value": "feedback-categories-200",
+            "description": "Выбор статического Example; не является серверной валидацией."
+          }
+        ],
+        "method": "GET"
+      },
+      "response": [
+        {
+          "name": "feedback-categories-200",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "https://api.example.com/api/v1/dictionaries/feedback-categories"
+          },
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"items\": [\n    {\n      \"id\": 1,\n      \"code\": \"education\",\n      \"name\": \"Образовательная программа\",\n      \"is_active\": true\n    },\n    {\n      \"id\": 2,\n      \"code\": \"practice\",\n      \"name\": \"Практическая подготовка\",\n      \"is_active\": true\n    },\n    {\n      \"id\": 3,\n      \"code\": \"organization\",\n      \"name\": \"Организация обучения\",\n      \"is_active\": true\n    }\n  ]\n}"
+        }
+      ],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "pm.test(\"Ответ является JSON\", function () { pm.response.json(); });",
+              "pm.test(\"JSON Content-Type\", function () { pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\"); });",
+              "pm.test(\"Ответ содержит items\", function () { pm.expect(pm.response.json().items).to.be.an(\"array\"); });"
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      }
+    },
+    {
+      "id": "2e7b858b-6725-4aad-99ec-855d32139ef4",
+      "name": "08 GET Приоритеты обработки",
+      "request": {
+        "name": "Приоритеты обработки",
+        "description": {},
+        "url": {
+          "raw": "{{baseUrl}}/dictionaries/priorities",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "dictionaries",
+            "priorities"
+          ],
+          "query": [
+            {
+              "key": "is_active",
+              "value": "true",
+              "disabled": true
+            }
+          ]
+        },
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "x-mock-response-name",
+            "value": "priorities-200",
+            "description": "Выбор статического Example; не является серверной валидацией."
+          }
+        ],
+        "method": "GET"
+      },
+      "response": [
+        {
+          "name": "priorities-200",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "https://api.example.com/api/v1/dictionaries/priorities"
+          },
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"items\": [\n    {\n      \"id\": 1,\n      \"code\": \"normal\",\n      \"name\": \"Обычный\",\n      \"is_active\": true\n    },\n    {\n      \"id\": 2,\n      \"code\": \"high\",\n      \"name\": \"Повышенный\",\n      \"is_active\": true\n    }\n  ]\n}"
+        }
+      ],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "pm.test(\"Ответ является JSON\", function () { pm.response.json(); });",
+              "pm.test(\"JSON Content-Type\", function () { pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\"); });",
+              "pm.test(\"Ответ содержит items\", function () { pm.expect(pm.response.json().items).to.be.an(\"array\"); });"
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      }
+    },
+    {
+      "id": "0c8f1dff-9dab-431f-8e95-8286bbe1edcb",
+      "name": "09 GET Направления подготовки",
+      "request": {
+        "name": "Направления подготовки",
+        "description": {},
+        "url": {
+          "raw": "{{baseUrl}}/dictionaries/directions",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "dictionaries",
+            "directions"
+          ],
+          "query": [
+            {
+              "key": "is_active",
+              "value": "true",
+              "disabled": true
+            }
+          ]
+        },
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "x-mock-response-name",
+            "value": "directions-200",
+            "description": "Выбор статического Example; не является серверной валидацией."
+          }
+        ],
+        "method": "GET"
+      },
+      "response": [
+        {
+          "name": "directions-200",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "https://api.example.com/api/v1/dictionaries/directions"
+          },
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"items\": [\n    {\n      \"id\": 1,\n      \"code\": \"09.03.03\",\n      \"name\": \"Прикладная информатика\",\n      \"is_active\": true\n    },\n    {\n      \"id\": 2,\n      \"code\": \"09.03.04\",\n      \"name\": \"Программная инженерия\",\n      \"is_active\": true\n    }\n  ]\n}"
+        }
+      ],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "pm.test(\"Ответ является JSON\", function () { pm.response.json(); });",
+              "pm.test(\"JSON Content-Type\", function () { pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\"); });",
+              "pm.test(\"Ответ содержит items\", function () { pm.expect(pm.response.json().items).to.be.an(\"array\"); });"
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      }
+    },
+    {
+      "id": "a15a9ce8-047b-46fa-93ba-d81d0eee46ba",
+      "name": "10 GET Курсы обучения",
+      "request": {
+        "name": "Курсы обучения",
+        "description": {},
+        "url": {
+          "raw": "{{baseUrl}}/dictionaries/courses",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "dictionaries",
+            "courses"
+          ],
+          "query": [
+            {
+              "key": "is_active",
+              "value": "true",
+              "disabled": true
+            }
+          ]
+        },
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "x-mock-response-name",
+            "value": "courses-200",
+            "description": "Выбор статического Example; не является серверной валидацией."
+          }
+        ],
+        "method": "GET"
+      },
+      "response": [
+        {
+          "name": "courses-200",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "https://api.example.com/api/v1/dictionaries/courses"
+          },
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"items\": [\n    {\n      \"id\": 1,\n      \"code\": \"course_1\",\n      \"name\": \"1 курс\",\n      \"is_active\": true\n    },\n    {\n      \"id\": 2,\n      \"code\": \"course_2\",\n      \"name\": \"2 курс\",\n      \"is_active\": true\n    },\n    {\n      \"id\": 3,\n      \"code\": \"course_3\",\n      \"name\": \"3 курс\",\n      \"is_active\": true\n    },\n    {\n      \"id\": 4,\n      \"code\": \"course_4\",\n      \"name\": \"4 курс\",\n      \"is_active\": true\n    },\n    {\n      \"id\": 5,\n      \"code\": \"course_5\",\n      \"name\": \"5 курс\",\n      \"is_active\": true\n    },\n    {\n      \"id\": 6,\n      \"code\": \"course_6\",\n      \"name\": \"6 курс\",\n      \"is_active\": true\n    }\n  ]\n}"
+        }
+      ],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "pm.test(\"Ответ является JSON\", function () { pm.response.json(); });",
+              "pm.test(\"JSON Content-Type\", function () { pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\"); });",
+              "pm.test(\"Ответ содержит items\", function () { pm.expect(pm.response.json().items).to.be.an(\"array\"); });"
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      }
+    },
+    {
+      "id": "3bed6b25-c55a-48ad-885a-8130caf34fe7",
+      "name": "11 GET Формы обучения",
+      "request": {
+        "name": "Формы обучения",
+        "description": {},
+        "url": {
+          "raw": "{{baseUrl}}/dictionaries/study-forms",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "dictionaries",
+            "study-forms"
+          ],
+          "query": [
+            {
+              "key": "is_active",
+              "value": "true",
+              "disabled": true
+            }
+          ]
+        },
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "x-mock-response-name",
+            "value": "study-forms-200",
+            "description": "Выбор статического Example; не является серверной валидацией."
+          }
+        ],
+        "method": "GET"
+      },
+      "response": [
+        {
+          "name": "study-forms-200",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "https://api.example.com/api/v1/dictionaries/study-forms"
+          },
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"items\": [\n    {\n      \"id\": 1,\n      \"code\": \"full_time\",\n      \"name\": \"Очная\",\n      \"is_active\": true\n    },\n    {\n      \"id\": 2,\n      \"code\": \"part_time\",\n      \"name\": \"Заочная\",\n      \"is_active\": true\n    }\n  ]\n}"
+        }
+      ],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "pm.test(\"Ответ является JSON\", function () { pm.response.json(); });",
+              "pm.test(\"JSON Content-Type\", function () { pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\"); });",
+              "pm.test(\"Ответ содержит items\", function () { pm.expect(pm.response.json().items).to.be.an(\"array\"); });"
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      }
+    },
+    {
+      "id": "3fd7b945-71cd-404d-94b2-488adb3725f8",
+      "name": "12 GET Критерии оценки",
+      "request": {
+        "name": "Критерии оценки",
+        "description": {},
+        "url": {
+          "raw": "{{baseUrl}}/dictionaries/criteria",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "dictionaries",
+            "criteria"
+          ],
+          "query": [
+            {
+              "key": "is_active",
+              "value": "true",
+              "disabled": true
+            }
+          ]
+        },
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "x-mock-response-name",
+            "value": "criteria-200",
+            "description": "Выбор статического Example; не является серверной валидацией."
+          }
+        ],
+        "method": "GET"
+      },
+      "response": [
+        {
+          "name": "criteria-200",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "https://api.example.com/api/v1/dictionaries/criteria"
+          },
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"items\": [\n    {\n      \"id\": 1,\n      \"code\": \"content\",\n      \"name\": \"Содержание дисциплин\",\n      \"is_active\": true\n    },\n    {\n      \"id\": 2,\n      \"code\": \"teaching\",\n      \"name\": \"Качество преподавания\",\n      \"is_active\": true\n    },\n    {\n      \"id\": 3,\n      \"code\": \"practice\",\n      \"name\": \"Практическая направленность\",\n      \"is_active\": true\n    },\n    {\n      \"id\": 4,\n      \"code\": \"materials\",\n      \"name\": \"Доступность материалов\",\n      \"is_active\": true\n    },\n    {\n      \"id\": 5,\n      \"code\": \"feedback\",\n      \"name\": \"Обратная связь преподавателей\",\n      \"is_active\": true\n    }\n  ]\n}"
+        }
+      ],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "pm.test(\"Ответ является JSON\", function () { pm.response.json(); });",
+              "pm.test(\"JSON Content-Type\", function () { pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\"); });",
+              "pm.test(\"Ответ содержит items\", function () { pm.expect(pm.response.json().items).to.be.an(\"array\"); });"
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      }
+    },
+    {
+      "id": "dc87dce3-92a8-4ec5-b0ce-9d0a326f71e8",
+      "name": "13 GET Роли сотрудников",
+      "request": {
+        "name": "Роли сотрудников",
+        "description": {},
+        "url": {
+          "raw": "{{baseUrl}}/dictionaries/employee-roles",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "dictionaries",
+            "employee-roles"
+          ],
+          "query": [
+            {
+              "key": "is_active",
+              "value": "true",
+              "disabled": true
+            }
+          ]
+        },
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "x-mock-response-name",
+            "value": "employee-roles-200",
+            "description": "Выбор статического Example; не является серверной валидацией."
+          }
+        ],
+        "method": "GET"
+      },
+      "response": [
+        {
+          "name": "employee-roles-200",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "https://api.example.com/api/v1/dictionaries/employee-roles"
+          },
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"items\": [\n    {\n      \"id\": 1,\n      \"code\": \"reviewer\",\n      \"name\": \"Сотрудник кафедры\",\n      \"is_active\": true\n    },\n    {\n      \"id\": 2,\n      \"code\": \"coordinator\",\n      \"name\": \"Координатор опроса\",\n      \"is_active\": true\n    }\n  ]\n}"
+        }
+      ],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "pm.test(\"Ответ является JSON\", function () { pm.response.json(); });",
+              "pm.test(\"JSON Content-Type\", function () { pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\"); });",
+              "pm.test(\"Ответ содержит items\", function () { pm.expect(pm.response.json().items).to.be.an(\"array\"); });"
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      }
+    },
+    {
+      "id": "0f3ef8e1-b48d-4bd8-ba08-bd945e738839",
+      "name": "14 GET Категории NPS",
+      "request": {
+        "name": "Категории NPS",
+        "description": {},
+        "url": {
+          "raw": "{{baseUrl}}/dictionaries/nps-categories",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "dictionaries",
+            "nps-categories"
+          ],
+          "query": [
+            {
+              "key": "is_active",
+              "value": "true",
+              "disabled": true
+            }
+          ]
+        },
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "x-mock-response-name",
+            "value": "nps-categories-200",
+            "description": "Выбор статического Example; не является серверной валидацией."
+          }
+        ],
+        "method": "GET"
+      },
+      "response": [
+        {
+          "name": "nps-categories-200",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "https://api.example.com/api/v1/dictionaries/nps-categories"
+          },
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"items\": [\n    {\n      \"id\": 1,\n      \"code\": \"detractor\",\n      \"name\": \"Критик\",\n      \"is_active\": true\n    },\n    {\n      \"id\": 2,\n      \"code\": \"passive\",\n      \"name\": \"Нейтрал\",\n      \"is_active\": true\n    },\n    {\n      \"id\": 3,\n      \"code\": \"promoter\",\n      \"name\": \"Промоутер\",\n      \"is_active\": true\n    }\n  ]\n}"
+        }
+      ],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "pm.test(\"Ответ является JSON\", function () { pm.response.json(); });",
+              "pm.test(\"JSON Content-Type\", function () { pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\"); });",
+              "pm.test(\"Ответ содержит items\", function () { pm.expect(pm.response.json().items).to.be.an(\"array\"); });"
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      }
+    },
+    {
+      "id": "fb7c1f5e-59ad-41e3-83f4-278bbda2ecb3",
+      "name": "15 POST Ошибка валидации nps=11",
+      "request": {
+        "name": "Создать отзыв",
+        "description": {},
+        "url": {
+          "raw": "{{baseUrl}}/feedback-responses",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "feedback-responses"
+          ]
+        },
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "x-mock-response-name",
+            "value": "feedback-create-422",
+            "description": "Выбор статического Example; не является серверной валидацией."
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "method": "POST",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"direction_id\": 1,\n  \"course_id\": 3,\n  \"study_form_id\": 1,\n  \"is_master\": false,\n  \"category_id\": 1,\n  \"priority_id\": 1,\n  \"fio\": null,\n  \"consent_pd\": false,\n  \"nps\": 11,\n  \"ratings\": [\n    {\n      \"criterion_id\": 1,\n      \"value\": 5\n    },\n    {\n      \"criterion_id\": 2,\n      \"value\": 4\n    },\n    {\n      \"criterion_id\": 3,\n      \"value\": 4\n    },\n    {\n      \"criterion_id\": 4,\n      \"value\": 5\n    },\n    {\n      \"criterion_id\": 5,\n      \"value\": 3\n    }\n  ],\n  \"improvements\": \"Добавить больше практических занятий\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": [
+        {
+          "name": "feedback-create-201",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "https://api.example.com/api/v1/feedback-responses",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"direction_id\": 1,\n  \"course_id\": 3,\n  \"study_form_id\": 1,\n  \"is_master\": false,\n  \"category_id\": 1,\n  \"priority_id\": 1,\n  \"fio\": null,\n  \"consent_pd\": false,\n  \"nps\": 8,\n  \"ratings\": [\n    {\n      \"criterion_id\": 1,\n      \"value\": 5\n    },\n    {\n      \"criterion_id\": 2,\n      \"value\": 4\n    },\n    {\n      \"criterion_id\": 3,\n      \"value\": 4\n    },\n    {\n      \"criterion_id\": 4,\n      \"value\": 5\n    },\n    {\n      \"criterion_id\": 5,\n      \"value\": 3\n    }\n  ],\n  \"improvements\": \"Добавить больше практических занятий\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "Created",
+          "code": 201,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Location",
+              "value": "/api/v1/feedback-responses/102"
+            }
+          ],
+          "body": "{\n  \"id\": 102,\n  \"public_number\": \"FB-2026-000102\",\n  \"status\": {\n    \"id\": 1,\n    \"code\": \"new\",\n    \"name\": \"Новый\"\n  },\n  \"category\": {\n    \"id\": 1,\n    \"code\": \"education\",\n    \"name\": \"Образовательная программа\"\n  },\n  \"priority\": {\n    \"id\": 1,\n    \"code\": \"normal\",\n    \"name\": \"Обычный\"\n  },\n  \"direction\": {\n    \"id\": 1,\n    \"code\": \"09.03.03\",\n    \"name\": \"Прикладная информатика\"\n  },\n  \"course\": {\n    \"id\": 3,\n    \"code\": \"course_3\",\n    \"name\": \"3 курс\"\n  },\n  \"study_form\": {\n    \"id\": 1,\n    \"code\": \"full_time\",\n    \"name\": \"Очная\"\n  },\n  \"is_master\": false,\n  \"respondent\": null,\n  \"nps\": 8,\n  \"nps_category\": {\n    \"id\": 2,\n    \"code\": \"passive\",\n    \"name\": \"Нейтрал\"\n  },\n  \"ratings\": [\n    {\n      \"criterion\": {\n        \"id\": 1,\n        \"code\": \"content\",\n        \"name\": \"Содержание дисциплин\"\n      },\n      \"value\": 5\n    },\n    {\n      \"criterion\": {\n        \"id\": 2,\n        \"code\": \"teaching\",\n        \"name\": \"Качество преподавания\"\n      },\n      \"value\": 4\n    },\n    {\n      \"criterion\": {\n        \"id\": 3,\n        \"code\": \"practice\",\n        \"name\": \"Практическая направленность\"\n      },\n      \"value\": 4\n    },\n    {\n      \"criterion\": {\n        \"id\": 4,\n        \"code\": \"materials\",\n        \"name\": \"Доступность материалов\"\n      },\n      \"value\": 5\n    },\n    {\n      \"criterion\": {\n        \"id\": 5,\n        \"code\": \"feedback\",\n        \"name\": \"Обратная связь преподавателей\"\n      },\n      \"value\": 3\n    }\n  ],\n  \"improvements\": \"Добавить больше практических занятий\",\n  \"assigned_employee\": null,\n  \"created_at\": \"2026-11-15T03:10:00Z\",\n  \"updated_at\": \"2026-11-15T03:10:00Z\"\n}"
+        },
+        {
+          "name": "feedback-create-422",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "https://api.example.com/api/v1/feedback-responses",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"direction_id\": 1,\n  \"course_id\": 3,\n  \"study_form_id\": 1,\n  \"is_master\": false,\n  \"category_id\": 1,\n  \"priority_id\": 1,\n  \"fio\": null,\n  \"consent_pd\": false,\n  \"nps\": 11,\n  \"ratings\": [\n    {\n      \"criterion_id\": 1,\n      \"value\": 5\n    },\n    {\n      \"criterion_id\": 2,\n      \"value\": 4\n    },\n    {\n      \"criterion_id\": 3,\n      \"value\": 4\n    },\n    {\n      \"criterion_id\": 4,\n      \"value\": 5\n    },\n    {\n      \"criterion_id\": 5,\n      \"value\": 3\n    }\n  ],\n  \"improvements\": \"Добавить больше практических занятий\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "Unprocessable Entity",
+          "code": 422,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"code\": \"VALIDATION_ERROR\",\n  \"message\": \"Переданные данные не прошли проверку.\",\n  \"errors\": [\n    {\n      \"field\": \"nps\",\n      \"message\": \"Допустимо целое число от 0 до 10.\"\n    }\n  ]\n}"
+        }
+      ],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 422\", function () { pm.response.to.have.status(422); });",
+              "pm.test(\"Ответ является JSON\", function () { pm.response.json(); });",
+              "pm.test(\"JSON Content-Type\", function () { pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\"); });",
+              "pm.test(\"Ошибка валидации содержит поле nps\", function () { const r=pm.response.json(); pm.expect(r.code).to.eql(\"VALIDATION_ERROR\"); pm.expect(r.errors[0].field).to.eql(\"nps\"); });"
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      }
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "const base = String(pm.variables.get(\"baseUrl\") || \"\");",
+          "if (!base.startsWith(\"https://\") || base.includes(\"REPLACE-WITH-MOCK\")) {",
+          "  throw new Error(\"В окружении LR5-Mock задайте baseUrl = https://<mock-id>.mock.pstmn.io/api/v1\");",
+          "}"
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://f774658e-d0af-4978-9637-5cc6d90ea1cf.mock.pstmn.io/api/v1",
+      "type": "string"
+    },
+    {
+      "key": "token",
+      "value": "lr5-demo-token",
+      "type": "string"
+    },
+    {
+      "key": "feedbackId",
+      "value": "101",
+      "type": "string"
+    }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "info": {
+    "_postman_id": "b20707c2-0327-4f20-b666-1087fef6cc59",
+    "name": "ЛР5 — API обратной связи",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Автоматически получена из OpenAPI официальным openapi-to-postmanv2 6.4.3. Добавлены именованные Examples и проверки. Mock статический: не сохраняет данные и не проверяет Bearer. baseUrl должен включать /api/v1. x-mock-response-name выбирает сохранённый пример в collection-based Mock Server."
+  }
+}

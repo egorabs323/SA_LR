@@ -1,0 +1,23 @@
+$kind: http-example
+name: feedback-get-404
+request:
+  url: https://api.example.com/api/v1/feedback-responses/101
+  method: GET
+  headers:
+    - key: Accept
+      value: application/json
+response:
+  statusCode: 404
+  statusText: Not Found
+  headers:
+    - key: Content-Type
+      value: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "code": "NOT_FOUND",
+        "message": "Отзыв не найден.",
+        "errors": []
+      }
+order: 2000

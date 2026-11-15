@@ -1,0 +1,27 @@
+$kind: http-request
+url: "{{baseUrl}}/dictionaries/feedback-categories"
+method: GET
+headers:
+  - key: Accept
+    value: application/json
+  - key: x-mock-response-name
+    value: feedback-categories-200
+    description: Выбор статического Example; не является серверной валидацией.
+queryParams:
+  - key: is_active
+    value: "true"
+    disabled: true
+scripts:
+  - type: afterResponse
+    code: >-
+      pm.test("HTTP 200", function () { pm.response.to.have.status(200); });
+
+      pm.test("Ответ является JSON", function () { pm.response.json(); });
+
+      pm.test("JSON Content-Type", function () {
+      pm.expect(pm.response.headers.get("Content-Type")).to.include("application/json"); });
+
+      pm.test("Ответ содержит items", function () { pm.expect(pm.response.json().items).to.be.an("array"); });
+    language: text/javascript
+order: 7000
+examples: ./.resources/07 GET Категории отзывов.resources/examples

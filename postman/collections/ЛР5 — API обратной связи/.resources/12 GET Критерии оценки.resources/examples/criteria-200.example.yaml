@@ -1,0 +1,52 @@
+$kind: http-example
+name: criteria-200
+request:
+  url: https://api.example.com/api/v1/dictionaries/criteria
+  method: GET
+  headers:
+    - key: Accept
+      value: application/json
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    - key: Content-Type
+      value: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "items": [
+          {
+            "id": 1,
+            "code": "content",
+            "name": "Содержание дисциплин",
+            "is_active": true
+          },
+          {
+            "id": 2,
+            "code": "teaching",
+            "name": "Качество преподавания",
+            "is_active": true
+          },
+          {
+            "id": 3,
+            "code": "practice",
+            "name": "Практическая направленность",
+            "is_active": true
+          },
+          {
+            "id": 4,
+            "code": "materials",
+            "name": "Доступность материалов",
+            "is_active": true
+          },
+          {
+            "id": 5,
+            "code": "feedback",
+            "name": "Обратная связь преподавателей",
+            "is_active": true
+          }
+        ]
+      }
+order: 1000

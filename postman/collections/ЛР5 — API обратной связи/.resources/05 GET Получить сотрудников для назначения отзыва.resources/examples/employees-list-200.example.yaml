@@ -1,0 +1,36 @@
+$kind: http-example
+name: employees-list-200
+request:
+  url: https://api.example.com/api/v1/employees
+  method: GET
+  headers:
+    - key: Accept
+      value: application/json
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    - key: Content-Type
+      value: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "items": [
+          {
+            "id": 1,
+            "code": "EMP-001",
+            "name": "Сотрудник кафедры",
+            "role": {
+              "id": 1,
+              "code": "reviewer",
+              "name": "Сотрудник кафедры"
+            },
+            "is_active": true
+          }
+        ],
+        "total": 1,
+        "limit": 20,
+        "offset": 0
+      }
+order: 1000

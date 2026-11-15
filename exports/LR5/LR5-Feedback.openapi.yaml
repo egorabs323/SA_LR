@@ -1,0 +1,757 @@
+openapi: 3.0.3
+info:
+  title: ЛР5 — API обратной связи ИТ-факультета
+  version: 1.0.0
+  description: 'Вариант 3: ежегодный опрос студентов. Учебный контракт без базы данных: mock возвращает сохранённые
+    Examples, не проверяет токен и не сохраняет изменения. id справочников передаются в Request; в Response они
+    раскрыты объектами {id, code, name}. Категории и приоритеты добавлены для организации обработки отзывов сотрудниками.'
+servers:
+- url: https://api.example.com/api/v1
+  description: Проектируемый адрес. Для mock замените корень на выданный Postman mock-URL, сохранив /api/v1.
+security:
+- bearerAuth: []
+tags:
+- {name: Отзывы}
+- {name: Справочники}
+- {name: Сотрудники}
+paths:
+  /feedback-responses:
+    get:
+      tags: [Отзывы]
+      operationId: listFeedbackResponses
+      summary: Получить список отзывов
+      description: Фильтры объединяются логическим И. Отсутствующий фильтр не ограничивает выборку. Данные в учебном
+        mock представлены статическим Example.
+      parameters:
+      - name: status_id
+        in: query
+        schema: {$ref: '#/components/schemas/PositiveId'}
+      - name: category_id
+        in: query
+        schema: {$ref: '#/components/schemas/PositiveId'}
+      - name: priority_id
+        in: query
+        schema: {$ref: '#/components/schemas/PositiveId'}
+      - name: direction_id
+        in: query
+        schema: {$ref: '#/components/schemas/PositiveId'}
+      - name: assigned_employee_id
+        in: query
+        schema: {$ref: '#/components/schemas/PositiveId'}
+      - {$ref: '#/components/parameters/Limit'}
+      - {$ref: '#/components/parameters/Offset'}
+      - name: sort
+        in: query
+        schema:
+          type: string
+          enum: [created_at, -created_at, nps, -nps]
+          default: -created_at
+      responses:
+        '200':
+          description: Список отзывов с пагинацией.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/FeedbackList'}
+              examples:
+                feedback-list-200:
+                  value:
+                    items:
+                    - id: 101
+                      public_number: FB-2026-000101
+                      status: {id: 2, code: in_review, name: На рассмотрении}
+                      category: {id: 1, code: education, name: Образовательная программа}
+                      priority: {id: 1, code: normal, name: Обычный}
+                      direction: {id: 1, code: 09.03.03, name: Прикладная информатика}
+                      course: {id: 3, code: course_3, name: 3 курс}
+                      study_form: {id: 1, code: full_time, name: Очная}
+                      is_master: false
+                      respondent: null
+                      nps: 8
+                      nps_category: {id: 2, code: passive, name: Нейтрал}
+                      ratings:
+                      - criterion: {id: 1, code: content, name: Содержание дисциплин}
+                        value: 5
+                      - criterion: {id: 2, code: teaching, name: Качество преподавания}
+                        value: 4
+                      - criterion: {id: 3, code: practice, name: Практическая направленность}
+                        value: 4
+                      - criterion: {id: 4, code: materials, name: Доступность материалов}
+                        value: 5
+                      - criterion: {id: 5, code: feedback, name: Обратная связь преподавателей}
+                        value: 3
+                      improvements: Добавить больше практических занятий
+                      assigned_employee: {id: 1, code: EMP-001, name: Сотрудник кафедры}
+                      created_at: '2026-11-15T03:00:00Z'
+                      updated_at: '2026-11-15T03:05:00Z'
+                    total: 1
+                    limit: 20
+                    offset: 0
+        '401': {$ref: '#/components/responses/Unauthorized'}
+        '422': {$ref: '#/components/responses/ValidationError'}
+    post:
+      tags: [Отзывы]
+      operationId: createFeedbackResponse
+      summary: Создать отзыв
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/FeedbackCreate'}
+            examples:
+              feedback-create-valid:
+                value:
+                  direction_id: 1
+                  course_id: 3
+                  study_form_id: 1
+                  is_master: false
+                  category_id: 1
+                  priority_id: 1
+                  fio: null
+                  consent_pd: false
+                  nps: 8
+                  ratings:
+                  - {criterion_id: 1, value: 5}
+                  - {criterion_id: 2, value: 4}
+                  - {criterion_id: 3, value: 4}
+                  - {criterion_id: 4, value: 5}
+                  - {criterion_id: 5, value: 3}
+                  improvements: Добавить больше практических занятий
+      responses:
+        '201':
+          description: Отзыв создан. Статус new назначен сервером.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Feedback'}
+              examples:
+                feedback-create-201:
+                  value:
+                    id: 102
+                    public_number: FB-2026-000102
+                    status: {id: 1, code: new, name: Новый}
+                    category: {id: 1, code: education, name: Образовательная программа}
+                    priority: {id: 1, code: normal, name: Обычный}
+                    direction: {id: 1, code: 09.03.03, name: Прикладная информатика}
+                    course: {id: 3, code: course_3, name: 3 курс}
+                    study_form: {id: 1, code: full_time, name: Очная}
+                    is_master: false
+                    respondent: null
+                    nps: 8
+                    nps_category: {id: 2, code: passive, name: Нейтрал}
+                    ratings:
+                    - criterion: {id: 1, code: content, name: Содержание дисциплин}
+                      value: 5
+                    - criterion: {id: 2, code: teaching, name: Качество преподавания}
+                      value: 4
+                    - criterion: {id: 3, code: practice, name: Практическая направленность}
+                      value: 4
+                    - criterion: {id: 4, code: materials, name: Доступность материалов}
+                      value: 5
+                    - criterion: {id: 5, code: feedback, name: Обратная связь преподавателей}
+                      value: 3
+                    improvements: Добавить больше практических занятий
+                    assigned_employee: null
+                    created_at: '2026-11-15T03:10:00Z'
+                    updated_at: '2026-11-15T03:10:00Z'
+          headers:
+            Location:
+              description: Путь к созданному отзыву.
+              schema: {type: string}
+              example: /api/v1/feedback-responses/102
+        '401': {$ref: '#/components/responses/Unauthorized'}
+        '422':
+          description: Ошибка валидации. Запись не создаётся.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Error'}
+              examples:
+                feedback-create-422:
+                  value:
+                    code: VALIDATION_ERROR
+                    message: Переданные данные не прошли проверку.
+                    errors:
+                    - {field: nps, message: Допустимо целое число от 0 до 10.}
+  /feedback-responses/{id}:
+    parameters:
+    - name: id
+      in: path
+      required: true
+      description: Идентификатор отзыва.
+      schema: {$ref: '#/components/schemas/PositiveId'}
+      example: 101
+    get:
+      tags: [Отзывы]
+      operationId: getFeedbackResponse
+      summary: Получить отзыв по id
+      responses:
+        '200':
+          description: Отзыв найден.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Feedback'}
+              examples:
+                feedback-get-200:
+                  value:
+                    id: 101
+                    public_number: FB-2026-000101
+                    status: {id: 2, code: in_review, name: На рассмотрении}
+                    category: {id: 1, code: education, name: Образовательная программа}
+                    priority: {id: 1, code: normal, name: Обычный}
+                    direction: {id: 1, code: 09.03.03, name: Прикладная информатика}
+                    course: {id: 3, code: course_3, name: 3 курс}
+                    study_form: {id: 1, code: full_time, name: Очная}
+                    is_master: false
+                    respondent: null
+                    nps: 8
+                    nps_category: {id: 2, code: passive, name: Нейтрал}
+                    ratings:
+                    - criterion: {id: 1, code: content, name: Содержание дисциплин}
+                      value: 5
+                    - criterion: {id: 2, code: teaching, name: Качество преподавания}
+                      value: 4
+                    - criterion: {id: 3, code: practice, name: Практическая направленность}
+                      value: 4
+                    - criterion: {id: 4, code: materials, name: Доступность материалов}
+                      value: 5
+                    - criterion: {id: 5, code: feedback, name: Обратная связь преподавателей}
+                      value: 3
+                    improvements: Добавить больше практических занятий
+                    assigned_employee: {id: 1, code: EMP-001, name: Сотрудник кафедры}
+                    created_at: '2026-11-15T03:00:00Z'
+                    updated_at: '2026-11-15T03:05:00Z'
+        '401': {$ref: '#/components/responses/Unauthorized'}
+        '404':
+          description: Отзыв не найден.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Error'}
+              examples:
+                feedback-get-404:
+                  value:
+                    code: NOT_FOUND
+                    message: Отзыв не найден.
+                    errors: []
+    patch:
+      tags: [Отзывы]
+      operationId: patchFeedbackResponse
+      summary: Изменить отзыв
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/FeedbackPatch'}
+            example: {status_id: 3, priority_id: 2, assigned_employee_id: 1}
+      responses:
+        '200':
+          description: Изменяемые поля обновлены, остальные сохранены.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Feedback'}
+              examples:
+                feedback-patch-200:
+                  value:
+                    id: 101
+                    public_number: FB-2026-000101
+                    status: {id: 3, code: closed, name: Обработан}
+                    category: {id: 1, code: education, name: Образовательная программа}
+                    priority: {id: 2, code: high, name: Повышенный}
+                    direction: {id: 1, code: 09.03.03, name: Прикладная информатика}
+                    course: {id: 3, code: course_3, name: 3 курс}
+                    study_form: {id: 1, code: full_time, name: Очная}
+                    is_master: false
+                    respondent: null
+                    nps: 8
+                    nps_category: {id: 2, code: passive, name: Нейтрал}
+                    ratings:
+                    - criterion: {id: 1, code: content, name: Содержание дисциплин}
+                      value: 5
+                    - criterion: {id: 2, code: teaching, name: Качество преподавания}
+                      value: 4
+                    - criterion: {id: 3, code: practice, name: Практическая направленность}
+                      value: 4
+                    - criterion: {id: 4, code: materials, name: Доступность материалов}
+                      value: 5
+                    - criterion: {id: 5, code: feedback, name: Обратная связь преподавателей}
+                      value: 3
+                    improvements: Добавить больше практических занятий
+                    assigned_employee: {id: 1, code: EMP-001, name: Сотрудник кафедры}
+                    created_at: '2026-11-15T03:00:00Z'
+                    updated_at: '2026-11-15T03:15:00Z'
+        '401': {$ref: '#/components/responses/Unauthorized'}
+        '403': {$ref: '#/components/responses/Forbidden'}
+        '404': {$ref: '#/components/responses/NotFound'}
+        '422': {$ref: '#/components/responses/ValidationError'}
+  /employees:
+    get:
+      tags: [Сотрудники]
+      operationId: listEmployees
+      summary: Получить сотрудников для назначения отзыва
+      parameters:
+      - name: role_id
+        in: query
+        schema: {$ref: '#/components/schemas/PositiveId'}
+      - {$ref: '#/components/parameters/Active'}
+      - {$ref: '#/components/parameters/Limit'}
+      - {$ref: '#/components/parameters/Offset'}
+      responses:
+        '200':
+          description: Сотрудники с ролями.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/EmployeeList'}
+              examples:
+                employees-list-200:
+                  value:
+                    items:
+                    - id: 1
+                      code: EMP-001
+                      name: Сотрудник кафедры
+                      role: {id: 1, code: reviewer, name: Сотрудник кафедры}
+                      is_active: true
+                    total: 1
+                    limit: 20
+                    offset: 0
+        '401': {$ref: '#/components/responses/Unauthorized'}
+  /dictionaries/feedback-statuses:
+    get:
+      tags: [Справочники]
+      operationId: listFeedbackStatuses
+      summary: Статусы отзывов
+      parameters:
+      - {$ref: '#/components/parameters/Active'}
+      responses:
+        '200':
+          description: Статусы отзывов.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/DictionaryList'}
+              examples:
+                feedback-statuses-200:
+                  value:
+                    items:
+                    - {id: 1, code: new, name: Новый, is_active: true}
+                    - {id: 2, code: in_review, name: На рассмотрении, is_active: true}
+                    - {id: 3, code: closed, name: Обработан, is_active: true}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+  /dictionaries/feedback-categories:
+    get:
+      tags: [Справочники]
+      operationId: listFeedbackCategories
+      summary: Категории отзывов
+      parameters:
+      - {$ref: '#/components/parameters/Active'}
+      responses:
+        '200':
+          description: Категории отзывов.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/DictionaryList'}
+              examples:
+                feedback-categories-200:
+                  value:
+                    items:
+                    - {id: 1, code: education, name: Образовательная программа, is_active: true}
+                    - {id: 2, code: practice, name: Практическая подготовка, is_active: true}
+                    - {id: 3, code: organization, name: Организация обучения, is_active: true}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+  /dictionaries/priorities:
+    get:
+      tags: [Справочники]
+      operationId: listPriorities
+      summary: Приоритеты обработки
+      parameters:
+      - {$ref: '#/components/parameters/Active'}
+      responses:
+        '200':
+          description: Приоритеты обработки.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/DictionaryList'}
+              examples:
+                priorities-200:
+                  value:
+                    items:
+                    - {id: 1, code: normal, name: Обычный, is_active: true}
+                    - {id: 2, code: high, name: Повышенный, is_active: true}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+  /dictionaries/directions:
+    get:
+      tags: [Справочники]
+      operationId: listDirections
+      summary: Направления подготовки
+      parameters:
+      - {$ref: '#/components/parameters/Active'}
+      responses:
+        '200':
+          description: Направления подготовки.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/DictionaryList'}
+              examples:
+                directions-200:
+                  value:
+                    items:
+                    - {id: 1, code: 09.03.03, name: Прикладная информатика, is_active: true}
+                    - {id: 2, code: 09.03.04, name: Программная инженерия, is_active: true}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+  /dictionaries/courses:
+    get:
+      tags: [Справочники]
+      operationId: listCourses
+      summary: Курсы обучения
+      parameters:
+      - {$ref: '#/components/parameters/Active'}
+      responses:
+        '200':
+          description: Курсы обучения.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/DictionaryList'}
+              examples:
+                courses-200:
+                  value:
+                    items:
+                    - {id: 1, code: course_1, name: 1 курс, is_active: true}
+                    - {id: 2, code: course_2, name: 2 курс, is_active: true}
+                    - {id: 3, code: course_3, name: 3 курс, is_active: true}
+                    - {id: 4, code: course_4, name: 4 курс, is_active: true}
+                    - {id: 5, code: course_5, name: 5 курс, is_active: true}
+                    - {id: 6, code: course_6, name: 6 курс, is_active: true}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+  /dictionaries/study-forms:
+    get:
+      tags: [Справочники]
+      operationId: listStudyForms
+      summary: Формы обучения
+      parameters:
+      - {$ref: '#/components/parameters/Active'}
+      responses:
+        '200':
+          description: Формы обучения.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/DictionaryList'}
+              examples:
+                study-forms-200:
+                  value:
+                    items:
+                    - {id: 1, code: full_time, name: Очная, is_active: true}
+                    - {id: 2, code: part_time, name: Заочная, is_active: true}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+  /dictionaries/criteria:
+    get:
+      tags: [Справочники]
+      operationId: listCriteria
+      summary: Критерии оценки
+      parameters:
+      - {$ref: '#/components/parameters/Active'}
+      responses:
+        '200':
+          description: Критерии оценки.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/DictionaryList'}
+              examples:
+                criteria-200:
+                  value:
+                    items:
+                    - {id: 1, code: content, name: Содержание дисциплин, is_active: true}
+                    - {id: 2, code: teaching, name: Качество преподавания, is_active: true}
+                    - {id: 3, code: practice, name: Практическая направленность, is_active: true}
+                    - {id: 4, code: materials, name: Доступность материалов, is_active: true}
+                    - {id: 5, code: feedback, name: Обратная связь преподавателей, is_active: true}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+  /dictionaries/employee-roles:
+    get:
+      tags: [Справочники]
+      operationId: listEmployeeRoles
+      summary: Роли сотрудников
+      parameters:
+      - {$ref: '#/components/parameters/Active'}
+      responses:
+        '200':
+          description: Роли сотрудников.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/DictionaryList'}
+              examples:
+                employee-roles-200:
+                  value:
+                    items:
+                    - {id: 1, code: reviewer, name: Сотрудник кафедры, is_active: true}
+                    - {id: 2, code: coordinator, name: Координатор опроса, is_active: true}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+  /dictionaries/nps-categories:
+    get:
+      tags: [Справочники]
+      operationId: listNpsCategories
+      summary: Категории NPS
+      parameters:
+      - {$ref: '#/components/parameters/Active'}
+      responses:
+        '200':
+          description: Категории NPS.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/DictionaryList'}
+              examples:
+                nps-categories-200:
+                  value:
+                    items:
+                    - {id: 1, code: detractor, name: Критик, is_active: true}
+                    - {id: 2, code: passive, name: Нейтрал, is_active: true}
+                    - {id: 3, code: promoter, name: Промоутер, is_active: true}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      description: 'Authorization: Bearer <token>. Формат токена не фиксирован; проверка авторизации относится к
+        реальному серверу, а не к статическому mock.'
+  parameters:
+    Limit:
+      name: limit
+      in: query
+      schema: {type: integer, minimum: 1, maximum: 100, default: 20}
+    Offset:
+      name: offset
+      in: query
+      schema: {type: integer, minimum: 0, default: 0}
+    Active:
+      name: is_active
+      in: query
+      description: Фильтр активности; без параметра возвращаются все значения.
+      schema: {type: boolean}
+  responses:
+    Unauthorized:
+      description: Токен отсутствует или недействителен.
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/Error'}
+          examples:
+            unauthorized-401:
+              value:
+                code: UNAUTHORIZED
+                message: Требуется Bearer Token.
+                errors: []
+    Forbidden:
+      description: Нет права обработки отзывов.
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/Error'}
+          examples:
+            forbidden-403:
+              value:
+                code: FORBIDDEN
+                message: Недостаточно прав.
+                errors: []
+    NotFound:
+      description: Отзыв не найден.
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/Error'}
+          examples:
+            not-found-404:
+              value:
+                code: NOT_FOUND
+                message: Отзыв не найден.
+                errors: []
+    ValidationError:
+      description: Ошибка диапазона, неизвестный id либо нарушение условия согласия.
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/Error'}
+          examples:
+            validation-422:
+              value:
+                code: VALIDATION_ERROR
+                message: Переданные данные не прошли проверку.
+                errors:
+                - {field: nps, message: Допустимо целое число от 0 до 10.}
+  schemas:
+    PositiveId: {type: integer, format: int64, minimum: 1}
+    DictionaryRef:
+      type: object
+      additionalProperties: false
+      required: [id, code, name]
+      properties:
+        id: {$ref: '#/components/schemas/PositiveId'}
+        code: {type: string, minLength: 1}
+        name: {type: string, minLength: 1}
+    DictionaryItem:
+      type: object
+      additionalProperties: false
+      required: [id, code, name, is_active]
+      properties:
+        id: {$ref: '#/components/schemas/PositiveId'}
+        code: {type: string}
+        name: {type: string}
+        is_active: {type: boolean}
+    DictionaryList:
+      type: object
+      additionalProperties: false
+      required: [items]
+      properties:
+        items:
+          type: array
+          items: {$ref: '#/components/schemas/DictionaryItem'}
+    EmployeeRef: {$ref: '#/components/schemas/DictionaryRef'}
+    Employee:
+      type: object
+      additionalProperties: false
+      required: [id, code, name, role, is_active]
+      properties:
+        id: {$ref: '#/components/schemas/PositiveId'}
+        code: {type: string}
+        name: {type: string}
+        role: {$ref: '#/components/schemas/DictionaryRef'}
+        is_active: {type: boolean}
+    EmployeeList:
+      type: object
+      additionalProperties: false
+      required: [items, total, limit, offset]
+      properties:
+        items:
+          type: array
+          items: {$ref: '#/components/schemas/Employee'}
+        total: {type: integer, minimum: 0}
+        limit: {type: integer, minimum: 1, maximum: 100}
+        offset: {type: integer, minimum: 0}
+    ScoreInput:
+      type: object
+      additionalProperties: false
+      required: [criterion_id, value]
+      properties:
+        criterion_id: {$ref: '#/components/schemas/PositiveId'}
+        value: {type: integer, minimum: 1, maximum: 5}
+    Score:
+      type: object
+      additionalProperties: false
+      required: [criterion, value]
+      properties:
+        criterion: {$ref: '#/components/schemas/DictionaryRef'}
+        value: {type: integer, minimum: 1, maximum: 5}
+    Respondent:
+      type: object
+      nullable: true
+      additionalProperties: false
+      required: [id, fio, consent_pd]
+      properties:
+        id: {$ref: '#/components/schemas/PositiveId'}
+        fio: {type: string, minLength: 1, maxLength: 200}
+        consent_pd:
+          type: boolean
+          enum: [true]
+    NullableEmployeeRef:
+      type: object
+      nullable: true
+      additionalProperties: false
+      required: [id, code, name]
+      properties:
+        id: {$ref: '#/components/schemas/PositiveId'}
+        code: {type: string}
+        name: {type: string}
+    FeedbackCreate:
+      type: object
+      additionalProperties: false
+      required: [direction_id, course_id, study_form_id, is_master, nps, ratings]
+      properties:
+        direction_id: {$ref: '#/components/schemas/PositiveId'}
+        course_id: {$ref: '#/components/schemas/PositiveId'}
+        study_form_id: {$ref: '#/components/schemas/PositiveId'}
+        is_master: {type: boolean}
+        category_id: {type: integer, minimum: 1, default: 1}
+        priority_id: {type: integer, minimum: 1, default: 1}
+        fio: {type: string, nullable: true, minLength: 1, maxLength: 200, default: null}
+        consent_pd: {type: boolean, default: false}
+        nps: {type: integer, minimum: 0, maximum: 10}
+        ratings:
+          type: array
+          minItems: 5
+          maxItems: 5
+          items: {$ref: '#/components/schemas/ScoreInput'}
+          description: Пять разных активных criterion_id из справочника criteria. Проверка уникальности criterion_id
+            выполняется сервером.
+        improvements: {type: string, nullable: true, maxLength: 2000, default: null}
+      oneOf:
+      - properties:
+          fio:
+            type: string
+            nullable: true
+            enum: [null]
+      - required: [fio, consent_pd]
+        properties:
+          fio: {type: string, minLength: 1, nullable: false}
+          consent_pd:
+            type: boolean
+            enum: [true]
+      description: При отсутствии fio или fio=null отзыв анонимный. При заполненном fio обязательно consent_pd=true.
+        category_id и priority_id по умолчанию равны 1; статус new назначается сервером. Все переданные id должны
+        существовать и быть активными.
+    FeedbackPatch:
+      type: object
+      additionalProperties: false
+      minProperties: 1
+      properties:
+        status_id: {$ref: '#/components/schemas/PositiveId'}
+        category_id: {$ref: '#/components/schemas/PositiveId'}
+        priority_id: {$ref: '#/components/schemas/PositiveId'}
+        assigned_employee_id: {type: integer, minimum: 1, nullable: true}
+        improvements: {type: string, nullable: true, maxLength: 2000}
+      description: Частичное изменение. Пропущенные поля сохраняются, assigned_employee_id=null снимает назначение.
+        Доступ предназначен сотруднику с правом обработки отзывов.
+    Feedback:
+      type: object
+      additionalProperties: false
+      required: [id, public_number, status, category, priority, direction, course, study_form, is_master, respondent,
+        nps, nps_category, ratings, improvements, assigned_employee, created_at, updated_at]
+      properties:
+        id: {$ref: '#/components/schemas/PositiveId'}
+        public_number: {type: string, readOnly: true, example: FB-2026-000101}
+        status: {$ref: '#/components/schemas/DictionaryRef'}
+        category: {$ref: '#/components/schemas/DictionaryRef'}
+        priority: {$ref: '#/components/schemas/DictionaryRef'}
+        direction: {$ref: '#/components/schemas/DictionaryRef'}
+        course: {$ref: '#/components/schemas/DictionaryRef'}
+        study_form: {$ref: '#/components/schemas/DictionaryRef'}
+        is_master: {type: boolean}
+        respondent: {$ref: '#/components/schemas/Respondent'}
+        nps: {type: integer, minimum: 0, maximum: 10}
+        nps_category: {$ref: '#/components/schemas/DictionaryRef'}
+        ratings:
+          type: array
+          minItems: 5
+          maxItems: 5
+          items: {$ref: '#/components/schemas/Score'}
+        improvements: {type: string, nullable: true, maxLength: 2000}
+        assigned_employee: {$ref: '#/components/schemas/NullableEmployeeRef'}
+        created_at: {type: string, format: date-time, readOnly: true}
+        updated_at: {type: string, format: date-time, readOnly: true}
+    FeedbackList:
+      type: object
+      additionalProperties: false
+      required: [items, total, limit, offset]
+      properties:
+        items:
+          type: array
+          items: {$ref: '#/components/schemas/Feedback'}
+        total: {type: integer, minimum: 0, description: Количество после фильтрации до применения limit и offset.}
+        limit: {type: integer, minimum: 1, maximum: 100}
+        offset: {type: integer, minimum: 0}
+    FieldError:
+      type: object
+      additionalProperties: false
+      required: [field, message]
+      properties:
+        field: {type: string}
+        message: {type: string}
+    Error:
+      type: object
+      additionalProperties: false
+      required: [code, message, errors]
+      properties:
+        code: {type: string}
+        message: {type: string}
+        errors:
+          type: array
+          items: {$ref: '#/components/schemas/FieldError'}

@@ -1,0 +1,67 @@
+$kind: http-example
+name: feedback-create-422
+request:
+  url: https://api.example.com/api/v1/feedback-responses
+  method: POST
+  headers:
+    - key: Accept
+      value: application/json
+    - key: Content-Type
+      value: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "direction_id": 1,
+        "course_id": 3,
+        "study_form_id": 1,
+        "is_master": false,
+        "category_id": 1,
+        "priority_id": 1,
+        "fio": null,
+        "consent_pd": false,
+        "nps": 11,
+        "ratings": [
+          {
+            "criterion_id": 1,
+            "value": 5
+          },
+          {
+            "criterion_id": 2,
+            "value": 4
+          },
+          {
+            "criterion_id": 3,
+            "value": 4
+          },
+          {
+            "criterion_id": 4,
+            "value": 5
+          },
+          {
+            "criterion_id": 5,
+            "value": 3
+          }
+        ],
+        "improvements": "Добавить больше практических занятий"
+      }
+response:
+  statusCode: 422
+  statusText: Unprocessable Entity
+  headers:
+    - key: Content-Type
+      value: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "code": "VALIDATION_ERROR",
+        "message": "Переданные данные не прошли проверку.",
+        "errors": [
+          {
+            "field": "nps",
+            "message": "Допустимо целое число от 0 до 10."
+          }
+        ]
+      }
+order: 2000

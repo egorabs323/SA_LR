@@ -1,0 +1,23 @@
+$kind: collection
+description: "Автоматически получена из OpenAPI официальным openapi-to-postmanv2 6.4.3. Добавлены именованные
+  Examples и проверки. Mock статический: не сохраняет данные и не проверяет Bearer. baseUrl должен включать
+  /api/v1. x-mock-response-name выбирает сохранённый пример в collection-based Mock Server."
+auth:
+  - id: 2fdc4e59-dacb-45d5-992c-40aa89327578
+    type: bearer
+    name: bearer auth
+    credentials:
+      token: "{{token}}"
+variables:
+  baseUrl: https://f774658e-d0af-4978-9637-5cc6d90ea1cf.mock.pstmn.io/api/v1
+  token: lr5-demo-token
+  feedbackId: "101"
+scripts:
+  - type: http:beforeRequest
+    code: |-
+      const base = String(pm.variables.get("baseUrl") || "");
+      if (!base.startsWith("https://") || base.includes("REPLACE-WITH-MOCK")) {
+        throw new Error("В окружении LR5-Mock задайте baseUrl = https://<mock-id>.mock.pstmn.io/api/v1");
+      }
+    language: text/javascript
+name: ЛР5 — API обратной связи

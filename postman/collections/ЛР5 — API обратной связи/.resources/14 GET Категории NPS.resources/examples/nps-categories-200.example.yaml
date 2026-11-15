@@ -1,0 +1,40 @@
+$kind: http-example
+name: nps-categories-200
+request:
+  url: https://api.example.com/api/v1/dictionaries/nps-categories
+  method: GET
+  headers:
+    - key: Accept
+      value: application/json
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    - key: Content-Type
+      value: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "items": [
+          {
+            "id": 1,
+            "code": "detractor",
+            "name": "Критик",
+            "is_active": true
+          },
+          {
+            "id": 2,
+            "code": "passive",
+            "name": "Нейтрал",
+            "is_active": true
+          },
+          {
+            "id": 3,
+            "code": "promoter",
+            "name": "Промоутер",
+            "is_active": true
+          }
+        ]
+      }
+order: 1000

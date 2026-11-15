@@ -2,8 +2,6 @@
 /токенебаный.txt
 /gorest-token.local.txt
 *.local.json
-/.tools/
 /artifacts/private/
-/artifacts/docx-qa/
-/artifacts/report-history/
-~$*.docx
+/.postman/logs/
+
