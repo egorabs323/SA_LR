@@ -1,0 +1,23 @@
+$kind: http-request
+description: "Ожидается 200 и массив пользователей. Тела запроса нет."
+url: "{{baseUrl}}/users"
+method: GET
+headers:
+  - key: Accept
+    value: "application/json"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("HTTP 200", function () { pm.response.to.have.status(200); });
+      const data = pm.response.json();
+      pm.test("Получен массив пользователей", function () { pm.expect(data).to.be.an("array"); });
+      pm.test("Элементы имеют поля пользователя", function () {
+          pm.expect(data).to.be.an("array");
+          data.forEach(function (user) {
+              pm.expect(user).to.include.all.keys("id", "name", "email", "gender", "status");
+          });
+      });
+    language: text/javascript
+order: 1000
+
+examples: "./.resources/01 Список пользователей.resources/examples"

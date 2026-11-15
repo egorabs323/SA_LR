@@ -1,0 +1,169 @@
+openapi: 3.0.3
+info:
+  title: ЛР4 — учебное описание GoRest Users API
+  version: 1.0.0
+  description: >-
+    Описание операций, используемых в коллекции ЛР4. Это учебная спецификация,
+    а не полная официальная спецификация GoRest. Пять сценариев коллекции
+    используют четыре операции: чтение по id выполняется до и после PATCH.
+servers:
+  - url: https://gorest.co.in/public/v2
+security:
+  - bearerAuth: []
+paths:
+  /users:
+    get:
+      operationId: listUsers
+      summary: Получить список пользователей
+      security:
+        - {}
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Список пользователей, страница по умолчанию
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/User'
+    post:
+      operationId: createUser
+      summary: Создать пользователя
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NewUser'
+      responses:
+        '201':
+          description: Пользователь создан
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '422':
+          $ref: '#/components/responses/ValidationError'
+  /users/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          minimum: 1
+        description: Идентификатор из ответа POST, не параметр фильтрации
+    get:
+      operationId: getUser
+      summary: Получить пользователя по id
+      security:
+        - {}
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Пользователь найден
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+        '404':
+          description: Пользователь не найден или недоступен данному токену
+    patch:
+      operationId: updateUser
+      summary: Частично изменить пользователя
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UserPatch'
+      responses:
+        '200':
+          description: Пользователь обновлён
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          description: Пользователь не найден или недоступен данному токену
+        '422':
+          $ref: '#/components/responses/ValidationError'
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+  schemas:
+    NewUser:
+      type: object
+      required: [name, email, gender, status]
+      properties:
+        name:
+          type: string
+          maxLength: 200
+          example: Егор Олейник
+        email:
+          type: string
+          format: email
+          maxLength: 200
+          description: Должен быть уникальным
+        gender:
+          type: string
+          enum: [male, female]
+        status:
+          type: string
+          enum: [active, inactive]
+    User:
+      allOf:
+        - $ref: '#/components/schemas/NewUser'
+        - type: object
+          required: [id]
+          properties:
+            id:
+              type: integer
+              minimum: 1
+              readOnly: true
+    UserPatch:
+      type: object
+      minProperties: 1
+      description: >-
+        Поля необязательны по отдельности. В ЛР4 передаются name и status;
+        email и gender также поддерживаются API. Неуказанные поля сохраняются.
+      properties:
+        name:
+          type: string
+          maxLength: 200
+        email:
+          type: string
+          format: email
+          maxLength: 200
+        gender:
+          type: string
+          enum: [male, female]
+        status:
+          type: string
+          enum: [active, inactive]
+    FieldError:
+      type: object
+      required: [field, message]
+      properties:
+        field:
+          type: string
+        message:
+          type: string
+  responses:
+    Unauthorized:
+      description: Токен отсутствует, неверен или истёк
+    ValidationError:
+      description: Поля не прошли проверку, например email уже существует
+      content:
+        application/json:
+          schema:
+            type: array
+            items:
+              $ref: '#/components/schemas/FieldError'

@@ -1,0 +1,52 @@
+$kind: http-request
+description: "Ожидается 201. Pre-request генерирует уникальный email. После успешной проверки id сохраняется в userId."
+url: "{{baseUrl}}/users"
+method: POST
+headers:
+  - key: Accept
+    value: "application/json"
+  - key: Content-Type
+    value: "application/json"
+body:
+  type: json
+  content: |-
+    {
+      "name": "{{userName}}",
+      "email": "{{userEmail}}",
+      "gender": "{{userGender}}",
+      "status": "{{initialStatus}}"
+    }
+scripts:
+  - type: beforeRequest
+    code: |-
+      pm.collectionVariables.set("userId", "");
+      pm.collectionVariables.set("userEmail", "egor.oleynik." + pm.variables.replaceIn("{{$guid}}") + "@example.com");
+    language: text/javascript
+  - type: afterResponse
+    code: |-
+      pm.test("HTTP 201", function () { pm.response.to.have.status(201); });
+      const data = pm.response.json();
+      const expected = {
+          name: pm.collectionVariables.get("userName"),
+          email: pm.collectionVariables.get("userEmail"),
+          gender: pm.collectionVariables.get("userGender"),
+          status: pm.collectionVariables.get("initialStatus")
+      };
+      Object.keys(expected).forEach(function (key) {
+          pm.test("Поле " + key + " соответствует запросу", function () {
+              pm.expect(data[key]).to.eql(expected[key]);
+          });
+      });
+      pm.test("Сервер выдал положительный целочисленный id", function () {
+          pm.expect(Number.isInteger(data.id) && data.id > 0).to.eql(true);
+      });
+      if (pm.response.code === 201 && Number.isInteger(data.id) && data.id > 0 &&
+          Object.keys(expected).every(function (key) { return data[key] === expected[key]; })) {
+          pm.collectionVariables.set("userId", String(data.id));
+      } else {
+          pm.execution.setNextRequest(null);
+      }
+    language: text/javascript
+order: 2000
+
+examples: "./.resources/02 Создать пользователя.resources/examples"

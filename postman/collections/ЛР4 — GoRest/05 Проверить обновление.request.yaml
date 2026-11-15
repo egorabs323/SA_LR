@@ -1,0 +1,40 @@
+$kind: http-request
+description: "Ожидается 200. Повторное чтение подтверждает сохранение name/status и сохранность email/gender."
+url: "{{baseUrl}}/users/:id"
+method: GET
+headers:
+  - key: Accept
+    value: "application/json"
+pathVariables:
+  - key: id
+    value: "{{userId}}"
+    description: "Path-параметр: id из ответа POST."
+scripts:
+  - type: beforeRequest
+    code: |-
+      if (!/^\d+$/.test(String(pm.collectionVariables.get("userId") || ""))) {
+          throw new Error("Сначала выполните POST из этой коллекции: userId не установлен.");
+      }
+    language: text/javascript
+  - type: afterResponse
+    code: |-
+      pm.test("HTTP 200", function () { pm.response.to.have.status(200); });
+      const data = pm.response.json();
+      pm.test("Получен созданный пользователь по id", function () {
+          pm.expect(data.id).to.eql(Number(pm.collectionVariables.get("userId")));
+      });
+      const expected = {
+          name: pm.collectionVariables.get("updatedName"),
+          email: pm.collectionVariables.get("userEmail"),
+          gender: pm.collectionVariables.get("userGender"),
+          status: pm.collectionVariables.get("updatedStatus")
+      };
+      Object.keys(expected).forEach(function (key) {
+          pm.test("Поле " + key + " соответствует запросу", function () {
+              pm.expect(data[key]).to.eql(expected[key]);
+          });
+      });
+    language: text/javascript
+order: 5000
+
+examples: "./.resources/05 Проверить обновление.resources/examples"

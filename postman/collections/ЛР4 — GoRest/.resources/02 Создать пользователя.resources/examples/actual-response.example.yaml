@@ -1,0 +1,30 @@
+$kind: http-example
+name: "Фактический ответ GoRest — 15.11.2026 (HTTP-проверка)"
+request:
+  url: "https://gorest.co.in/public/v2/users"
+  method: POST
+  headers:
+    - key: Accept
+      value: application/json
+    - key: Content-Type
+      value: application/json
+  body:
+    type: json
+    content: |-
+      {
+          "name":  "Егор Олейник",
+          "email":  "egor.oleynik.f72cd9992e8a43ee8a64f8421c29fbf3@example.com",
+          "gender":  "male",
+          "status":  "active"
+      }
+response:
+  statusCode: 201
+  statusText: Created
+  headers:
+    - key: Content-Type
+      value: application/json
+  body:
+    type: json
+    content: |-
+      {"id":8711837,"name":"Егор Олейник","email":"egor.oleynik.f72cd9992e8a43ee8a64f8421c29fbf3@example.com","gender":"male","status":"active"}
+order: 1000

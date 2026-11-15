@@ -1,0 +1,28 @@
+$kind: http-example
+name: "Фактический ответ GoRest — 15.11.2026 (HTTP-проверка)"
+request:
+  url: "https://gorest.co.in/public/v2/users/8711837"
+  method: PATCH
+  headers:
+    - key: Accept
+      value: application/json
+    - key: Content-Type
+      value: application/json
+  body:
+    type: json
+    content: |-
+      {
+          "name":  "Олейник Егор Викторович",
+          "status":  "inactive"
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    - key: Content-Type
+      value: application/json
+  body:
+    type: json
+    content: |-
+      {"id":8711837,"name":"Олейник Егор Викторович","email":"egor.oleynik.f72cd9992e8a43ee8a64f8421c29fbf3@example.com","gender":"male","status":"inactive"}
+order: 1000

@@ -1,0 +1,397 @@
+{
+    "source":  "Direct HTTP verification via PowerShell; not Postman Collection Runner",
+    "startedAt":  "2026-11-15T04:45:30.8563666+00:00",
+    "baseUrl":  "https://gorest.co.in/public/v2",
+    "author":  "Олейник Егор Викторович",
+    "email":  "egor.oleynik.f72cd9992e8a43ee8a64f8421c29fbf3@example.com",
+    "userId":  8711837,
+    "executions":  [
+                       {
+                           "number":  1,
+                           "name":  "Список пользователей",
+                           "method":  "GET",
+                           "url":  "https://gorest.co.in/public/v2/users",
+                           "requestHeaders":  {
+                                                  "Accept":  "application/json",
+                                                  "Authorization":  "Bearer [REDACTED]"
+                                              },
+                           "requestBody":  null,
+                           "statusCode":  200,
+                           "status":  "OK",
+                           "responseHeaders":  {
+                                                   "Connection":  "keep-alive",
+                                                   "content-security-policy-report-only":  "default-src \u0027self\u0027; script-src \u0027self\u0027 https://pagead2.googlesyndication.com \u0027nonce-/E9HlORllpKYfg3FkeM0nA==\u0027; style-src \u0027self\u0027 \u0027unsafe-inline\u0027 https://fonts.googleapis.com; img-src \u0027self\u0027 data: https:; font-src \u0027self\u0027 https://fonts.gstatic.com; connect-src \u0027self\u0027 https://pagead2.googlesyndication.com https://ep1.adtrafficquality.google; frame-src https://googleads.g.doubleclick.net https://ep2.adtrafficquality.google https://www.google.com; object-src \u0027none\u0027; frame-ancestors \u0027none\u0027; base-uri \u0027self\u0027; form-action \u0027self\u0027",
+                                                   "deprecation":  "@1793491200",
+                                                   "feature-policy":  "camera \u0027none\u0027; gyroscope \u0027none\u0027; microphone \u0027none\u0027; usb \u0027none\u0027; fullscreen \u0027self\u0027",
+                                                   "link":  "\u003chttps://www.gorest.co.in/docs/v2\u003e; rel=\"deprecation\"; type=\"text/html\"",
+                                                   "referrer-policy":  "strict-origin-when-cross-origin",
+                                                   "strict-transport-security":  "max-age=63072000; includeSubDomains",
+                                                   "vary":  "Origin",
+                                                   "x-content-type-options":  "nosniff",
+                                                   "x-frame-options":  "SAMEORIGIN",
+                                                   "x-links-current":  "https://gorest.co.in/public/v2/users?page=1",
+                                                   "x-links-next":  "https://gorest.co.in/public/v2/users?page=2",
+                                                   "x-links-previous":  "",
+                                                   "x-pagination-limit":  "10",
+                                                   "x-pagination-page":  "1",
+                                                   "x-pagination-pages":  "299",
+                                                   "x-pagination-total":  "2988",
+                                                   "x-permitted-cross-domain-policies":  "none",
+                                                   "x-ratelimit-limit":  "300",
+                                                   "x-ratelimit-remaining":  "299",
+                                                   "x-ratelimit-reset":  "0",
+                                                   "x-xss-protection":  "0",
+                                                   "Nel":  "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+                                                   "cf-cache-status":  "DYNAMIC",
+                                                   "Report-To":  "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=YmVq2mwBF5FbVivcm%2FjmAspBCVdRZnEptSHXoGnajcPyi93ZSu5M4zgTektClWxEDX76IN5ohDlDQvqvOCHNAfLsNli2iNrT2yY3gIEfjA9caDSxNknmxp68vTZLJpk%3D\"}]}",
+                                                   "CF-RAY":  "a5ab9b5ebc3cef92-AMS",
+                                                   "alt-svc":  "h3=\":443\"; ma=86400",
+                                                   "Cache-Control":  "must-revalidate, max-age=0, private",
+                                                   "Date":  "Sun, 15 Nov 2026 04:45:31 GMT",
+                                                   "ETag":  "W/\"6b3f2eb3238e459bd14d21df84678361\"",
+                                                   "Server":  "cloudflare",
+                                                   "Content-Length":  "1154",
+                                                   "Content-Type":  "application/json; charset=utf-8"
+                                               },
+                           "responseRaw":  "[{\"id\":8710179,\"name\":\"Kabir Kumar\",\"email\":\"kabir_kumar_93540@mehta.example\",\"gender\":\"male\",\"status\":\"active\"},{\"id\":8710178,\"name\":\"Anjali Menon\",\"email\":\"anjali_menon_33864@mishra.example\",\"gender\":\"female\",\"status\":\"active\"},{\"id\":8710177,\"name\":\"Rahul Kulkarni\",\"email\":\"rahul_kulkarni_34354@naidu.example\",\"gender\":\"male\",\"status\":\"active\"},{\"id\":8710176,\"name\":\"Lakshmi Verma\",\"email\":\"lakshmi_verma_45894@patel.example\",\"gender\":\"female\",\"status\":\"inactive\"},{\"id\":8710175,\"name\":\"Mohan Bhat\",\"email\":\"mohan_bhat_29806@sharma.example\",\"gender\":\"male\",\"status\":\"active\"},{\"id\":8710174,\"name\":\"Dhruv Joshi\",\"email\":\"dhruv_joshi_76895@kapoor.example\",\"gender\":\"male\",\"status\":\"inactive\"},{\"id\":8710173,\"name\":\"Vivaan Desai\",\"email\":\"vivaan_desai_18962@joshi.example\",\"gender\":\"male\",\"status\":\"inactive\"},{\"id\":8710172,\"name\":\"Tara Das\",\"email\":\"tara_das_52729@chopra.example\",\"gender\":\"female\",\"status\":\"inactive\"},{\"id\":8710171,\"name\":\"Aditya Mishra\",\"email\":\"aditya_mishra_27500@bhat.example\",\"gender\":\"male\",\"status\":\"active\"},{\"id\":8710170,\"name\":\"Ananya Desai\",\"email\":\"ananya_desai_20482@joshi.example\",\"gender\":\"female\",\"status\":\"inactive\"}]",
+                           "durationMs":  1122,
+                           "checks":  [
+                                          {
+                                              "name":  "Ожидаемый HTTP-статус",
+                                              "passed":  true
+                                          },
+                                          {
+                                              "name":  "JSON Content-Type",
+                                              "passed":  true
+                                          },
+                                          {
+                                              "name":  "Получен массив",
+                                              "passed":  true
+                                          },
+                                          {
+                                              "name":  "Массив содержит пользователей",
+                                              "passed":  true
+                                          }
+                                      ]
+                       },
+                       {
+                           "number":  2,
+                           "name":  "Создать пользователя",
+                           "method":  "POST",
+                           "url":  "https://gorest.co.in/public/v2/users",
+                           "requestHeaders":  {
+                                                  "Accept":  "application/json",
+                                                  "Authorization":  "Bearer [REDACTED]"
+                                              },
+                           "requestBody":  {
+                                               "name":  "Егор Олейник",
+                                               "email":  "egor.oleynik.f72cd9992e8a43ee8a64f8421c29fbf3@example.com",
+                                               "gender":  "male",
+                                               "status":  "active"
+                                           },
+                           "statusCode":  201,
+                           "status":  "Created",
+                           "responseHeaders":  {
+                                                   "Connection":  "keep-alive",
+                                                   "content-security-policy-report-only":  "default-src \u0027self\u0027; script-src \u0027self\u0027 https://pagead2.googlesyndication.com \u0027nonce-FMYH8X9UBaVayjuy0R+RAg==\u0027; style-src \u0027self\u0027 \u0027unsafe-inline\u0027 https://fonts.googleapis.com; img-src \u0027self\u0027 data: https:; font-src \u0027self\u0027 https://fonts.gstatic.com; connect-src \u0027self\u0027 https://pagead2.googlesyndication.com https://ep1.adtrafficquality.google; frame-src https://googleads.g.doubleclick.net https://ep2.adtrafficquality.google https://www.google.com; object-src \u0027none\u0027; frame-ancestors \u0027none\u0027; base-uri \u0027self\u0027; form-action \u0027self\u0027",
+                                                   "deprecation":  "@1793491200",
+                                                   "feature-policy":  "camera \u0027none\u0027; gyroscope \u0027none\u0027; microphone \u0027none\u0027; usb \u0027none\u0027; fullscreen \u0027self\u0027",
+                                                   "link":  "\u003chttps://www.gorest.co.in/docs/v2\u003e; rel=\"deprecation\"; type=\"text/html\"",
+                                                   "referrer-policy":  "strict-origin-when-cross-origin",
+                                                   "strict-transport-security":  "max-age=63072000; includeSubDomains",
+                                                   "vary":  "Origin",
+                                                   "x-content-type-options":  "nosniff",
+                                                   "x-frame-options":  "SAMEORIGIN",
+                                                   "x-permitted-cross-domain-policies":  "none",
+                                                   "x-ratelimit-limit":  "300",
+                                                   "x-ratelimit-remaining":  "299",
+                                                   "x-ratelimit-reset":  "0",
+                                                   "x-xss-protection":  "0",
+                                                   "Nel":  "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+                                                   "cf-cache-status":  "DYNAMIC",
+                                                   "Report-To":  "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=YrqpERdSjsXI6Qo40l%2BbHaT6HJEeYY3i02wBnOL3juv2HzTB7wHjis0MtY%2FuryKftUTkmD5m6zfURK5%2FDLajytE97oRe3bto5x1sp8CymkVaD7sQLvujDqVRcVANkyQ%3D\"}]}",
+                                                   "CF-RAY":  "a5ab9b64c986ef92-AMS",
+                                                   "alt-svc":  "h3=\":443\"; ma=86400",
+                                                   "Cache-Control":  "must-revalidate, max-age=0, private",
+                                                   "Date":  "Sun, 15 Nov 2026 04:45:32 GMT",
+                                                   "ETag":  "W/\"fdce4cc52b15745e34968e02c39195f0\"",
+                                                   "Location":  "https://gorest.co.in/public/v2/users/8711837",
+                                                   "Server":  "cloudflare",
+                                                   "Content-Length":  "149",
+                                                   "Content-Type":  "application/json; charset=utf-8"
+                                               },
+                           "responseRaw":  "{\"id\":8711837,\"name\":\"Егор Олейник\",\"email\":\"egor.oleynik.f72cd9992e8a43ee8a64f8421c29fbf3@example.com\",\"gender\":\"male\",\"status\":\"active\"}",
+                           "durationMs":  442,
+                           "checks":  [
+                                          {
+                                              "name":  "Ожидаемый HTTP-статус",
+                                              "passed":  true
+                                          },
+                                          {
+                                              "name":  "JSON Content-Type",
+                                              "passed":  true
+                                          },
+                                          {
+                                              "name":  "Положительный целочисленный id",
+                                              "passed":  true
+                                          },
+                                          {
+                                              "name":  "Id соответствует созданному пользователю",
+                                              "passed":  true
+                                          },
+                                          {
+                                              "name":  "Имя соответствует ожидаемому",
+                                              "passed":  true
+                                          },
+                                          {
+                                              "name":  "Email соответствует созданному пользователю",
+                                              "passed":  true
+                                          },
+                                          {
+                                              "name":  "Пол сохраняется",
+                                              "passed":  true
+                                          },
+                                          {
+                                              "name":  "Статус соответствует ожидаемому",
+                                              "passed":  true
+                                          }
+                                      ]
+                       },
+                       {
+                           "number":  3,
+                           "name":  "Пользователь по id",
+                           "method":  "GET",
+                           "url":  "https://gorest.co.in/public/v2/users/8711837",
+                           "requestHeaders":  {
+                                                  "Accept":  "application/json",
+                                                  "Authorization":  "Bearer [REDACTED]"
+                                              },
+                           "requestBody":  null,
+                           "statusCode":  200,
+                           "status":  "OK",
+                           "responseHeaders":  {
+                                                   "Connection":  "keep-alive",
+                                                   "content-security-policy-report-only":  "default-src \u0027self\u0027; script-src \u0027self\u0027 https://pagead2.googlesyndication.com \u0027nonce-AEdC72VlyJYHJWmzwm0f1A==\u0027; style-src \u0027self\u0027 \u0027unsafe-inline\u0027 https://fonts.googleapis.com; img-src \u0027self\u0027 data: https:; font-src \u0027self\u0027 https://fonts.gstatic.com; connect-src \u0027self\u0027 https://pagead2.googlesyndication.com https://ep1.adtrafficquality.google; frame-src https://googleads.g.doubleclick.net https://ep2.adtrafficquality.google https://www.google.com; object-src \u0027none\u0027; frame-ancestors \u0027none\u0027; base-uri \u0027self\u0027; form-action \u0027self\u0027",
+                                                   "deprecation":  "@1793491200",
+                                                   "feature-policy":  "camera \u0027none\u0027; gyroscope \u0027none\u0027; microphone \u0027none\u0027; usb \u0027none\u0027; fullscreen \u0027self\u0027",
+                                                   "link":  "\u003chttps://www.gorest.co.in/docs/v2\u003e; rel=\"deprecation\"; type=\"text/html\"",
+                                                   "referrer-policy":  "strict-origin-when-cross-origin",
+                                                   "strict-transport-security":  "max-age=63072000; includeSubDomains",
+                                                   "vary":  "Origin",
+                                                   "x-content-type-options":  "nosniff",
+                                                   "x-frame-options":  "SAMEORIGIN",
+                                                   "x-permitted-cross-domain-policies":  "none",
+                                                   "x-ratelimit-limit":  "300",
+                                                   "x-ratelimit-remaining":  "299",
+                                                   "x-ratelimit-reset":  "0",
+                                                   "x-xss-protection":  "0",
+                                                   "Nel":  "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+                                                   "cf-cache-status":  "DYNAMIC",
+                                                   "Report-To":  "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=cx%2FCOr1rIkp8p%2Flknu3NZ0%2B3bY1X1Ef3GnoK%2B22YdORdj93b7QXVjejb3M5KJpKxjOYkxCK6SiDilKvcPhC5zD8fnkwflmFiH2CPX2jYFMz%2Fm4SneNg2B6VTOmok57U%3D\"}]}",
+                                                   "CF-RAY":  "a5ab9b67b88def92-AMS",
+                                                   "alt-svc":  "h3=\":443\"; ma=86400",
+                                                   "Cache-Control":  "must-revalidate, max-age=0, private",
+                                                   "Date":  "Sun, 15 Nov 2026 04:45:32 GMT",
+                                                   "ETag":  "W/\"fdce4cc52b15745e34968e02c39195f0\"",
+                                                   "Server":  "cloudflare",
+                                                   "Content-Length":  "149",
+                                                   "Content-Type":  "application/json; charset=utf-8"
+                                               },
+                           "responseRaw":  "{\"id\":8711837,\"name\":\"Егор Олейник\",\"email\":\"egor.oleynik.f72cd9992e8a43ee8a64f8421c29fbf3@example.com\",\"gender\":\"male\",\"status\":\"active\"}",
+                           "durationMs":  340,
+                           "checks":  [
+                                          {
+                                              "name":  "Ожидаемый HTTP-статус",
+                                              "passed":  true
+                                          },
+                                          {
+                                              "name":  "JSON Content-Type",
+                                              "passed":  true
+                                          },
+                                          {
+                                              "name":  "Положительный целочисленный id",
+                                              "passed":  true
+                                          },
+                                          {
+                                              "name":  "Id соответствует созданному пользователю",
+                                              "passed":  true
+                                          },
+                                          {
+                                              "name":  "Имя соответствует ожидаемому",
+                                              "passed":  true
+                                          },
+                                          {
+                                              "name":  "Email соответствует созданному пользователю",
+                                              "passed":  true
+                                          },
+                                          {
+                                              "name":  "Пол сохраняется",
+                                              "passed":  true
+                                          },
+                                          {
+                                              "name":  "Статус соответствует ожидаемому",
+                                              "passed":  true
+                                          }
+                                      ]
+                       },
+                       {
+                           "number":  4,
+                           "name":  "Изменить имя и статус",
+                           "method":  "PATCH",
+                           "url":  "https://gorest.co.in/public/v2/users/8711837",
+                           "requestHeaders":  {
+                                                  "Accept":  "application/json",
+                                                  "Authorization":  "Bearer [REDACTED]"
+                                              },
+                           "requestBody":  {
+                                               "name":  "Олейник Егор Викторович",
+                                               "status":  "inactive"
+                                           },
+                           "statusCode":  200,
+                           "status":  "OK",
+                           "responseHeaders":  {
+                                                   "Connection":  "keep-alive",
+                                                   "content-security-policy-report-only":  "default-src \u0027self\u0027; script-src \u0027self\u0027 https://pagead2.googlesyndication.com \u0027nonce-/pWosdqZxAgWI37ULGSijw==\u0027; style-src \u0027self\u0027 \u0027unsafe-inline\u0027 https://fonts.googleapis.com; img-src \u0027self\u0027 data: https:; font-src \u0027self\u0027 https://fonts.gstatic.com; connect-src \u0027self\u0027 https://pagead2.googlesyndication.com https://ep1.adtrafficquality.google; frame-src https://googleads.g.doubleclick.net https://ep2.adtrafficquality.google https://www.google.com; object-src \u0027none\u0027; frame-ancestors \u0027none\u0027; base-uri \u0027self\u0027; form-action \u0027self\u0027",
+                                                   "deprecation":  "@1793491200",
+                                                   "feature-policy":  "camera \u0027none\u0027; gyroscope \u0027none\u0027; microphone \u0027none\u0027; usb \u0027none\u0027; fullscreen \u0027self\u0027",
+                                                   "link":  "\u003chttps://www.gorest.co.in/docs/v2\u003e; rel=\"deprecation\"; type=\"text/html\"",
+                                                   "referrer-policy":  "strict-origin-when-cross-origin",
+                                                   "strict-transport-security":  "max-age=63072000; includeSubDomains",
+                                                   "vary":  "Origin",
+                                                   "x-content-type-options":  "nosniff",
+                                                   "x-frame-options":  "SAMEORIGIN",
+                                                   "x-permitted-cross-domain-policies":  "none",
+                                                   "x-ratelimit-limit":  "300",
+                                                   "x-ratelimit-remaining":  "299",
+                                                   "x-ratelimit-reset":  "0",
+                                                   "x-xss-protection":  "0",
+                                                   "Nel":  "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+                                                   "cf-cache-status":  "DYNAMIC",
+                                                   "Report-To":  "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=d5hxULqmmgLGuYDhoGkQ%2FTU%2BIgIlR%2BkZQoyH%2FMLv2PPWKkjwh10jMDVV%2Fu0gHJ2LqtanXhlYeUsnEBpfZ6K4%2FKvKhXnz%2FXpzGHDzXuLP4psguTzTtDma36oQMRLdV%2Bs%3D\"}]}",
+                                                   "CF-RAY":  "a5ab9b69ddbdef92-AMS",
+                                                   "alt-svc":  "h3=\":443\"; ma=86400",
+                                                   "Cache-Control":  "must-revalidate, max-age=0, private",
+                                                   "Date":  "Sun, 15 Nov 2026 04:45:33 GMT",
+                                                   "ETag":  "W/\"12b07d996261e9a25ea2facadc5640ef\"",
+                                                   "Server":  "cloudflare",
+                                                   "Content-Length":  "172",
+                                                   "Content-Type":  "application/json; charset=utf-8"
+                                               },
+                           "responseRaw":  "{\"id\":8711837,\"name\":\"Олейник Егор Викторович\",\"email\":\"egor.oleynik.f72cd9992e8a43ee8a64f8421c29fbf3@example.com\",\"gender\":\"male\",\"status\":\"inactive\"}",
+                           "durationMs":  434,
+                           "checks":  [
+                                          {
+                                              "name":  "Ожидаемый HTTP-статус",
+                                              "passed":  true
+                                          },
+                                          {
+                                              "name":  "JSON Content-Type",
+                                              "passed":  true
+                                          },
+                                          {
+                                              "name":  "Положительный целочисленный id",
+                                              "passed":  true
+                                          },
+                                          {
+                                              "name":  "Id соответствует созданному пользователю",
+                                              "passed":  true
+                                          },
+                                          {
+                                              "name":  "Имя соответствует ожидаемому",
+                                              "passed":  true
+                                          },
+                                          {
+                                              "name":  "Email соответствует созданному пользователю",
+                                              "passed":  true
+                                          },
+                                          {
+                                              "name":  "Пол сохраняется",
+                                              "passed":  true
+                                          },
+                                          {
+                                              "name":  "Статус соответствует ожидаемому",
+                                              "passed":  true
+                                          }
+                                      ]
+                       },
+                       {
+                           "number":  5,
+                           "name":  "Проверить обновление",
+                           "method":  "GET",
+                           "url":  "https://gorest.co.in/public/v2/users/8711837",
+                           "requestHeaders":  {
+                                                  "Accept":  "application/json",
+                                                  "Authorization":  "Bearer [REDACTED]"
+                                              },
+                           "requestBody":  null,
+                           "statusCode":  200,
+                           "status":  "OK",
+                           "responseHeaders":  {
+                                                   "Connection":  "keep-alive",
+                                                   "content-security-policy-report-only":  "default-src \u0027self\u0027; script-src \u0027self\u0027 https://pagead2.googlesyndication.com \u0027nonce-089OGDHqSG1EiFQD62TJhg==\u0027; style-src \u0027self\u0027 \u0027unsafe-inline\u0027 https://fonts.googleapis.com; img-src \u0027self\u0027 data: https:; font-src \u0027self\u0027 https://fonts.gstatic.com; connect-src \u0027self\u0027 https://pagead2.googlesyndication.com https://ep1.adtrafficquality.google; frame-src https://googleads.g.doubleclick.net https://ep2.adtrafficquality.google https://www.google.com; object-src \u0027none\u0027; frame-ancestors \u0027none\u0027; base-uri \u0027self\u0027; form-action \u0027self\u0027",
+                                                   "deprecation":  "@1793491200",
+                                                   "feature-policy":  "camera \u0027none\u0027; gyroscope \u0027none\u0027; microphone \u0027none\u0027; usb \u0027none\u0027; fullscreen \u0027self\u0027",
+                                                   "link":  "\u003chttps://www.gorest.co.in/docs/v2\u003e; rel=\"deprecation\"; type=\"text/html\"",
+                                                   "referrer-policy":  "strict-origin-when-cross-origin",
+                                                   "strict-transport-security":  "max-age=63072000; includeSubDomains",
+                                                   "vary":  "Origin",
+                                                   "x-content-type-options":  "nosniff",
+                                                   "x-frame-options":  "SAMEORIGIN",
+                                                   "x-permitted-cross-domain-policies":  "none",
+                                                   "x-ratelimit-limit":  "300",
+                                                   "x-ratelimit-remaining":  "299",
+                                                   "x-ratelimit-reset":  "0",
+                                                   "x-xss-protection":  "0",
+                                                   "Nel":  "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+                                                   "cf-cache-status":  "DYNAMIC",
+                                                   "Report-To":  "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=tqE%2Bn2DUfL00cpnYQTEpEpibOPAdsyM029IgA%2FESc5jgS31ZGMRQZ8A%2FAn9RKlFcPdXo9gRMPX%2FAKoo4X3u58toqXcInm5PUG54uhSxFPBn%2FwXadunvPx%2FfriyPwb4s%3D\"}]}",
+                                                   "CF-RAY":  "a5ab9b6c9b7fef92-AMS",
+                                                   "alt-svc":  "h3=\":443\"; ma=86400",
+                                                   "Cache-Control":  "must-revalidate, max-age=0, private",
+                                                   "Date":  "Sun, 15 Nov 2026 04:45:33 GMT",
+                                                   "ETag":  "W/\"12b07d996261e9a25ea2facadc5640ef\"",
+                                                   "Server":  "cloudflare",
+                                                   "Content-Length":  "172",
+                                                   "Content-Type":  "application/json; charset=utf-8"
+                                               },
+                           "responseRaw":  "{\"id\":8711837,\"name\":\"Олейник Егор Викторович\",\"email\":\"egor.oleynik.f72cd9992e8a43ee8a64f8421c29fbf3@example.com\",\"gender\":\"male\",\"status\":\"inactive\"}",
+                           "durationMs":  341,
+                           "checks":  [
+                                          {
+                                              "name":  "Ожидаемый HTTP-статус",
+                                              "passed":  true
+                                          },
+                                          {
+                                              "name":  "JSON Content-Type",
+                                              "passed":  true
+                                          },
+                                          {
+                                              "name":  "Положительный целочисленный id",
+                                              "passed":  true
+                                          },
+                                          {
+                                              "name":  "Id соответствует созданному пользователю",
+                                              "passed":  true
+                                          },
+                                          {
+                                              "name":  "Имя соответствует ожидаемому",
+                                              "passed":  true
+                                          },
+                                          {
+                                              "name":  "Email соответствует созданному пользователю",
+                                              "passed":  true
+                                          },
+                                          {
+                                              "name":  "Пол сохраняется",
+                                              "passed":  true
+                                          },
+                                          {
+                                              "name":  "Статус соответствует ожидаемому",
+                                              "passed":  true
+                                          }
+                                      ]
+                       }
+                   ],
+    "passed":  true,
+    "completedAt":  "2026-11-15T04:45:33.8140364+00:00"
+}

@@ -1,0 +1,19 @@
+$kind: http-example
+name: "Фактический ответ GoRest — 15.11.2026 (HTTP-проверка)"
+request:
+  url: "https://gorest.co.in/public/v2/users"
+  method: GET
+  headers:
+    - key: Accept
+      value: application/json
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    - key: Content-Type
+      value: application/json
+  body:
+    type: json
+    content: |-
+      [{"id":8710179,"name":"Kabir Kumar","email":"kabir_kumar_93540@mehta.example","gender":"male","status":"active"},{"id":8710178,"name":"Anjali Menon","email":"anjali_menon_33864@mishra.example","gender":"female","status":"active"},{"id":8710177,"name":"Rahul Kulkarni","email":"rahul_kulkarni_34354@naidu.example","gender":"male","status":"active"},{"id":8710176,"name":"Lakshmi Verma","email":"lakshmi_verma_45894@patel.example","gender":"female","status":"inactive"},{"id":8710175,"name":"Mohan Bhat","email":"mohan_bhat_29806@sharma.example","gender":"male","status":"active"},{"id":8710174,"name":"Dhruv Joshi","email":"dhruv_joshi_76895@kapoor.example","gender":"male","status":"inactive"},{"id":8710173,"name":"Vivaan Desai","email":"vivaan_desai_18962@joshi.example","gender":"male","status":"inactive"},{"id":8710172,"name":"Tara Das","email":"tara_das_52729@chopra.example","gender":"female","status":"inactive"},{"id":8710171,"name":"Aditya Mishra","email":"aditya_mishra_27500@bhat.example","gender":"male","status":"active"},{"id":8710170,"name":"Ananya Desai","email":"ananya_desai_20482@joshi.example","gender":"female","status":"inactive"}]
+order: 1000
