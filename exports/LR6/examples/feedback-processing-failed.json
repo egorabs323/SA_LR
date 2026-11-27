@@ -1,0 +1,46 @@
+{
+  "key": "102",
+  "headers": {
+    "traceId": "55d45ced-c25b-4ff4-9ab6-a63ce4e99002",
+    "contentType": "application/json",
+    "producer": "feedback-bi-consumer",
+    "schemaVersion": "1"
+  },
+  "payload": {
+    "eventId": "fd596809-a062-4d27-b75e-dc2dddc71003",
+    "eventType": "feedback.processing.failed",
+    "occurredAt": "2026-11-27T03:05:02Z",
+    "version": 1,
+    "data": {
+      "originalTopic": "feedback.events.v1",
+      "originalPartition": 1,
+      "originalOffset": "42",
+      "originalKeyBase64": "MTAy",
+      "originalHeaders": [
+        {
+          "name": "traceId",
+          "valueBase64": "NTVkNDVjZWQtYzI1Yi00ZmY0LTlhYjYtYTYzY2U0ZTk5MDAy"
+        },
+        {
+          "name": "contentType",
+          "valueBase64": "YXBwbGljYXRpb24vanNvbg=="
+        },
+        {
+          "name": "producer",
+          "valueBase64": "ZmVlZGJhY2stb3V0Ym94LXJlbGF5"
+        },
+        {
+          "name": "schemaVersion",
+          "valueBase64": "MQ=="
+        }
+      ],
+      "originalValueBase64": "eyJldmVudElkIjoiZmQ1OTY4MDktYTA2Mi00ZDI3LWI3NWUtZGMyZGRkYzcxMDAyIiwiZXZlbnRUeXBlIjoiZmVlZGJhY2sudXBkYXRlZCIsIm9jY3VycmVkQXQiOiIyMDI2LTExLTI3VDAzOjA1OjAwWiIsInZlcnNpb24iOjEsImRhdGEiOnsiZmVlZGJhY2tJZCI6MTAyLCJhZ2dyZWdhdGVWZXJzaW9uIjoyLCJmZWVkYmFjayI6eyJpZCI6MTAyLCJwdWJsaWNfbnVtYmVyIjoiRkItMjAyNi0wMDAxMDIiLCJzdGF0dXMiOnsiaWQiOjIsImNvZGUiOiJpbl9yZXZpZXciLCJuYW1lIjoi0J3QsCDRgNCw0YHRgdC80L7RgtGA0LXQvdC40LgifSwiY2F0ZWdvcnkiOnsiaWQiOjEsImNvZGUiOiJlZHVjYXRpb24iLCJuYW1lIjoi0J7QsdGA0LDQt9C+0LLQsNGC0LXQu9GM0L3QsNGPINC/0YDQvtCz0YDQsNC80LzQsCJ9LCJwcmlvcml0eSI6eyJpZCI6MiwiY29kZSI6ImhpZ2giLCJuYW1lIjoi0J/QvtCy0YvRiNC10L3QvdGL0LkifSwiZGlyZWN0aW9uIjp7ImlkIjoxLCJjb2RlIjoiMDkuMDMuMDMiLCJuYW1lIjoi0J/RgNC40LrQu9Cw0LTQvdCw0Y8g0LjQvdGE0L7RgNC80LDRgtC40LrQsCJ9LCJjb3Vyc2UiOnsiaWQiOjMsImNvZGUiOiJjb3Vyc2VfMyIsIm5hbWUiOiIzINC60YPRgNGBIn0sInN0dWR5X2Zvcm0iOnsiaWQiOjEsImNvZGUiOiJmdWxsX3RpbWUiLCJuYW1lIjoi0J7Rh9C90LDRjyJ9LCJpc19tYXN0ZXIiOmZhbHNlLCJucHMiOjExLCJucHNfY2F0ZWdvcnkiOnsiaWQiOjIsImNvZGUiOiJwYXNzaXZlIiwibmFtZSI6ItCd0LXQudGC0YDQsNC7In0sInJhdGluZ3MiOlt7ImNyaXRlcmlvbiI6eyJpZCI6MSwiY29kZSI6ImNvbnRlbnQiLCJuYW1lIjoi0KHQvtC00LXRgNC20LDQvdC40LUg0LTQuNGB0YbQuNC/0LvQuNC9In0sInZhbHVlIjo1fSx7ImNyaXRlcmlvbiI6eyJpZCI6MiwiY29kZSI6InRlYWNoaW5nIiwibmFtZSI6ItCa0LDRh9C10YHRgtCy0L4g0L/RgNC10L/QvtC00LDQstCw0L3QuNGPIn0sInZhbHVlIjo0fSx7ImNyaXRlcmlvbiI6eyJpZCI6MywiY29kZSI6InByYWN0aWNlIiwibmFtZSI6ItCf0YDQsNC60YLQuNGH0LXRgdC60LDRjyDQvdCw0L/RgNCw0LLQu9C10L3QvdC+0YHRgtGMIn0sInZhbHVlIjo0fSx7ImNyaXRlcmlvbiI6eyJpZCI6NCwiY29kZSI6Im1hdGVyaWFscyIsIm5hbWUiOiLQlNC+0YHRgtGD0L/QvdC+0YHRgtGMINC80LDRgtC10YDQuNCw0LvQvtCyIn0sInZhbHVlIjo1fSx7ImNyaXRlcmlvbiI6eyJpZCI6NSwiY29kZSI6ImZlZWRiYWNrIiwibmFtZSI6ItCe0LHRgNCw0YLQvdCw0Y8g0YHQstGP0LfRjCDQv9GA0LXQv9C+0LTQsNCy0LDRgtC10LvQtdC5In0sInZhbHVlIjozfV0sImFzc2lnbmVkX2VtcGxveWVlX2lkIjoxLCJjcmVhdGVkX2F0IjoiMjAyNi0xMS0yN1QwMzowMDowMFoiLCJ1cGRhdGVkX2F0IjoiMjAyNi0xMS0yN1QwMzowNTowMFoifSwiY2hhbmdlZEZpZWxkcyI6WyJzdGF0dXNfaWQiLCJwcmlvcml0eV9pZCIsImFzc2lnbmVkX2VtcGxveWVlX2lkIl0sInByZXZpb3VzU3RhdHVzSWQiOjF9fQ==",
+      "originalEventId": "fd596809-a062-4d27-b75e-dc2dddc71002",
+      "consumerGroup": "feedback-bi-v1",
+      "errorCode": "SCHEMA_VALIDATION",
+      "errorMessage": "Поле data.feedback.nps должно находиться в диапазоне 0–10.",
+      "attempts": 1,
+      "firstFailedAt": "2026-11-27T03:05:02Z"
+    }
+  }
+}

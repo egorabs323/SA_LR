@@ -1,0 +1,105 @@
+{
+  "key": "102",
+  "headers": {
+    "traceId": "55d45ced-c25b-4ff4-9ab6-a63ce4e99001",
+    "contentType": "application/json",
+    "producer": "feedback-outbox-relay",
+    "schemaVersion": "1"
+  },
+  "payload": {
+    "eventId": "fd596809-a062-4d27-b75e-dc2dddc71001",
+    "eventType": "feedback.created",
+    "occurredAt": "2026-11-27T03:00:00Z",
+    "version": 1,
+    "data": {
+      "feedbackId": 102,
+      "aggregateVersion": 1,
+      "feedback": {
+        "id": 102,
+        "public_number": "FB-2026-000102",
+        "status": {
+          "id": 1,
+          "code": "new",
+          "name": "Новый"
+        },
+        "category": {
+          "id": 1,
+          "code": "education",
+          "name": "Образовательная программа"
+        },
+        "priority": {
+          "id": 1,
+          "code": "normal",
+          "name": "Обычный"
+        },
+        "direction": {
+          "id": 1,
+          "code": "09.03.03",
+          "name": "Прикладная информатика"
+        },
+        "course": {
+          "id": 3,
+          "code": "course_3",
+          "name": "3 курс"
+        },
+        "study_form": {
+          "id": 1,
+          "code": "full_time",
+          "name": "Очная"
+        },
+        "is_master": false,
+        "nps": 8,
+        "nps_category": {
+          "id": 2,
+          "code": "passive",
+          "name": "Нейтрал"
+        },
+        "ratings": [
+          {
+            "criterion": {
+              "id": 1,
+              "code": "content",
+              "name": "Содержание дисциплин"
+            },
+            "value": 5
+          },
+          {
+            "criterion": {
+              "id": 2,
+              "code": "teaching",
+              "name": "Качество преподавания"
+            },
+            "value": 4
+          },
+          {
+            "criterion": {
+              "id": 3,
+              "code": "practice",
+              "name": "Практическая направленность"
+            },
+            "value": 4
+          },
+          {
+            "criterion": {
+              "id": 4,
+              "code": "materials",
+              "name": "Доступность материалов"
+            },
+            "value": 5
+          },
+          {
+            "criterion": {
+              "id": 5,
+              "code": "feedback",
+              "name": "Обратная связь преподавателей"
+            },
+            "value": 3
+          }
+        ],
+        "assigned_employee_id": null,
+        "created_at": "2026-11-27T03:00:00Z",
+        "updated_at": "2026-11-27T03:00:00Z"
+      }
+    }
+  }
+}

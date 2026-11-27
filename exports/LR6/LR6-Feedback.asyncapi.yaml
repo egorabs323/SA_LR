@@ -1,0 +1,907 @@
+asyncapi: 3.1.0
+id: urn:it-faculty:feedback:integration:v1
+info:
+  title: ЛР6 — Асинхронные интеграции системы обратной связи ИТ-факультета
+  version: 1.0.0
+  description: Проектируемый событийный контур продолжает REST API /api/v1 из ЛР5. Логическое интеграционное
+    приложение включает Outbox Relay и адаптеры потребителей; конкретный исполнитель каждой операции указан в
+    x-executing-container. REST остаётся интерфейсом пользователя. Реальные Kafka, БД и сервисы в рамках
+    работы не развёртываются. Никакие пароли, Bearer Token, ФИО респондентов и свободный текст отзывов в
+    контракт не включены.
+  tags:
+    - name: Отзывы
+    - name: BI
+    - name: Уведомления
+    - name: DLQ
+defaultContentType: application/json
+servers:
+  targetKafka:
+    host: kafka-1.feedback.internal:9093
+    protocol: kafka-secure
+    description: Проектируемый кластер из трёх брокеров. Адрес-пример; не действующий endpoint. SASL/SCRAM-SHA-512
+      поверх TLS.
+    security:
+      - $ref: "#/components/securitySchemes/serviceCredentials"
+channels:
+  feedbackEvents:
+    address: feedback.events.v1
+    description: Единый упорядоченный поток фактов создания и изменения отзывов. Одинаковый ключ feedbackId
+      объединяет оба типа событий в одной партиции.
+    servers:
+      - $ref: "#/servers/targetKafka"
+    messages:
+      feedbackCreated:
+        $ref: "#/components/messages/feedbackCreated"
+      feedbackUpdated:
+        $ref: "#/components/messages/feedbackUpdated"
+    bindings:
+      kafka:
+        bindingVersion: 0.5.0
+        partitions: 3
+        replicas: 3
+        topicConfiguration:
+          cleanup.policy:
+            - delete
+          retention.ms: 2592000000
+          retention.bytes: -1
+          max.message.bytes: 1048576
+    x-topic-settings:
+      min.insync.replicas: 2
+      unclean.leader.election.enable: false
+  biFailures:
+    address: feedback.events.v1.bi-dlq
+    description: Ошибки BI-потребителя. Проблема BI не меняет позицию чтения группы уведомлений.
+    servers:
+      - $ref: "#/servers/targetKafka"
+    messages:
+      processingFailed:
+        $ref: "#/components/messages/processingFailed"
+    bindings:
+      kafka:
+        bindingVersion: 0.5.0
+        partitions: 3
+        replicas: 3
+        topicConfiguration:
+          cleanup.policy:
+            - delete
+          retention.ms: 5184000000
+          retention.bytes: -1
+          max.message.bytes: 2097152
+    x-topic-settings:
+      min.insync.replicas: 2
+      unclean.leader.election.enable: false
+  notificationFailures:
+    address: feedback.events.v1.notifications-dlq
+    description: Ошибки потребителя уведомлений. Исходные данные сохраняются для контролируемого разбора и
+      повторной обработки.
+    servers:
+      - $ref: "#/servers/targetKafka"
+    messages:
+      processingFailed:
+        $ref: "#/components/messages/processingFailed"
+    bindings:
+      kafka:
+        bindingVersion: 0.5.0
+        partitions: 3
+        replicas: 3
+        topicConfiguration:
+          cleanup.policy:
+            - delete
+          retention.ms: 5184000000
+          retention.bytes: -1
+          max.message.bytes: 2097152
+    x-topic-settings:
+      min.insync.replicas: 2
+      unclean.leader.election.enable: false
+operations:
+  publishFeedback:
+    action: send
+    channel:
+      $ref: "#/channels/feedbackEvents"
+    summary: Опубликовать событие после фиксации отзыва и outbox-записи
+    messages:
+      - $ref: "#/channels/feedbackEvents/messages/feedbackCreated"
+      - $ref: "#/channels/feedbackEvents/messages/feedbackUpdated"
+    x-executing-container: Feedback Outbox Relay
+  consumeForBi:
+    action: receive
+    channel:
+      $ref: "#/channels/feedbackEvents"
+    summary: Обновить историю событий и актуальную витрину BI
+    messages:
+      - $ref: "#/channels/feedbackEvents/messages/feedbackCreated"
+      - $ref: "#/channels/feedbackEvents/messages/feedbackUpdated"
+    x-executing-container: BI ingestion adapter
+    bindings:
+      kafka:
+        bindingVersion: 0.5.0
+        groupId:
+          type: string
+          enum:
+            - feedback-bi-v1
+  consumeForNotifications:
+    action: receive
+    channel:
+      $ref: "#/channels/feedbackEvents"
+    summary: Сохранить задание уведомления; изменения без уведомления отметить обработанными
+    messages:
+      - $ref: "#/channels/feedbackEvents/messages/feedbackCreated"
+      - $ref: "#/channels/feedbackEvents/messages/feedbackUpdated"
+    x-executing-container: Notification Worker
+    bindings:
+      kafka:
+        bindingVersion: 0.5.0
+        groupId:
+          type: string
+          enum:
+            - feedback-notifications-v1
+  publishBiFailure:
+    action: send
+    channel:
+      $ref: "#/channels/biFailures"
+    summary: Поместить необрабатываемую запись в DLQ BI
+    messages:
+      - $ref: "#/channels/biFailures/messages/processingFailed"
+    x-executing-container: BI ingestion adapter
+  publishNotificationFailure:
+    action: send
+    channel:
+      $ref: "#/channels/notificationFailures"
+    summary: Поместить необрабатываемую запись в DLQ уведомлений
+    messages:
+      - $ref: "#/channels/notificationFailures/messages/processingFailed"
+    x-executing-container: Notification Worker
+  reviewBiFailure:
+    action: receive
+    channel:
+      $ref: "#/channels/biFailures"
+    summary: Зарегистрировать инцидент и организовать исправление
+    messages:
+      - $ref: "#/channels/biFailures/messages/processingFailed"
+    x-executing-container: Сопровождение BI
+    bindings:
+      kafka:
+        bindingVersion: 0.5.0
+        groupId:
+          type: string
+          enum:
+            - feedback-bi-dlq-review-v1
+  reviewNotificationFailure:
+    action: receive
+    channel:
+      $ref: "#/channels/notificationFailures"
+    summary: Зарегистрировать инцидент и организовать исправление
+    messages:
+      - $ref: "#/channels/notificationFailures/messages/processingFailed"
+    x-executing-container: Сопровождение уведомлений
+    bindings:
+      kafka:
+        bindingVersion: 0.5.0
+        groupId:
+          type: string
+          enum:
+            - feedback-notifications-dlq-review-v1
+components:
+  securitySchemes:
+    serviceCredentials:
+      type: scramSha512
+      description: Учётные записи сервисов, отдельные ACL для топиков и consumer group. Секреты выдаются при
+        развёртывании и не хранятся в спецификации.
+  messages:
+    feedbackCreated:
+      name: feedback.created
+      title: Создан отзыв
+      contentType: application/json
+      correlationId:
+        location: $message.header#/traceId
+      headers:
+        $ref: "#/components/schemas/EventHeaders"
+      payload:
+        $ref: "#/components/schemas/FeedbackCreated"
+      bindings:
+        kafka:
+          bindingVersion: 0.5.0
+          key:
+            type: string
+            pattern: ^[1-9][0-9]*$
+            description: UTF-8 строка feedbackId. Все события отзыва публикуются с одним ключом.
+      examples:
+        - name: feedback.created
+          summary: Создан отзыв
+          headers:
+            traceId: 55d45ced-c25b-4ff4-9ab6-a63ce4e99001
+            contentType: application/json
+            producer: feedback-outbox-relay
+            schemaVersion: "1"
+          payload:
+            eventId: fd596809-a062-4d27-b75e-dc2dddc71001
+            eventType: feedback.created
+            occurredAt: 2026-11-27T03:00:00Z
+            version: 1
+            data:
+              feedbackId: 102
+              aggregateVersion: 1
+              feedback:
+                id: 102
+                public_number: FB-2026-000102
+                status:
+                  id: 1
+                  code: new
+                  name: Новый
+                category:
+                  id: 1
+                  code: education
+                  name: Образовательная программа
+                priority:
+                  id: 1
+                  code: normal
+                  name: Обычный
+                direction:
+                  id: 1
+                  code: 09.03.03
+                  name: Прикладная информатика
+                course:
+                  id: 3
+                  code: course_3
+                  name: 3 курс
+                study_form:
+                  id: 1
+                  code: full_time
+                  name: Очная
+                is_master: false
+                nps: 8
+                nps_category:
+                  id: 2
+                  code: passive
+                  name: Нейтрал
+                ratings:
+                  - criterion:
+                      id: 1
+                      code: content
+                      name: Содержание дисциплин
+                    value: 5
+                  - criterion:
+                      id: 2
+                      code: teaching
+                      name: Качество преподавания
+                    value: 4
+                  - criterion:
+                      id: 3
+                      code: practice
+                      name: Практическая направленность
+                    value: 4
+                  - criterion:
+                      id: 4
+                      code: materials
+                      name: Доступность материалов
+                    value: 5
+                  - criterion:
+                      id: 5
+                      code: feedback
+                      name: Обратная связь преподавателей
+                    value: 3
+                assigned_employee_id: null
+                created_at: 2026-11-27T03:00:00Z
+                updated_at: 2026-11-27T03:00:00Z
+    feedbackUpdated:
+      name: feedback.updated
+      title: Изменён отзыв
+      contentType: application/json
+      correlationId:
+        location: $message.header#/traceId
+      headers:
+        $ref: "#/components/schemas/EventHeaders"
+      payload:
+        $ref: "#/components/schemas/FeedbackUpdated"
+      bindings:
+        kafka:
+          bindingVersion: 0.5.0
+          key:
+            type: string
+            pattern: ^[1-9][0-9]*$
+            description: UTF-8 строка feedbackId. Все события отзыва публикуются с одним ключом.
+      examples:
+        - name: feedback.updated
+          summary: Изменён отзыв
+          headers:
+            traceId: 55d45ced-c25b-4ff4-9ab6-a63ce4e99002
+            contentType: application/json
+            producer: feedback-outbox-relay
+            schemaVersion: "1"
+          payload:
+            eventId: fd596809-a062-4d27-b75e-dc2dddc71002
+            eventType: feedback.updated
+            occurredAt: 2026-11-27T03:05:00Z
+            version: 1
+            data:
+              feedbackId: 102
+              aggregateVersion: 2
+              feedback:
+                id: 102
+                public_number: FB-2026-000102
+                status:
+                  id: 2
+                  code: in_review
+                  name: На рассмотрении
+                category:
+                  id: 1
+                  code: education
+                  name: Образовательная программа
+                priority:
+                  id: 2
+                  code: high
+                  name: Повышенный
+                direction:
+                  id: 1
+                  code: 09.03.03
+                  name: Прикладная информатика
+                course:
+                  id: 3
+                  code: course_3
+                  name: 3 курс
+                study_form:
+                  id: 1
+                  code: full_time
+                  name: Очная
+                is_master: false
+                nps: 8
+                nps_category:
+                  id: 2
+                  code: passive
+                  name: Нейтрал
+                ratings:
+                  - criterion:
+                      id: 1
+                      code: content
+                      name: Содержание дисциплин
+                    value: 5
+                  - criterion:
+                      id: 2
+                      code: teaching
+                      name: Качество преподавания
+                    value: 4
+                  - criterion:
+                      id: 3
+                      code: practice
+                      name: Практическая направленность
+                    value: 4
+                  - criterion:
+                      id: 4
+                      code: materials
+                      name: Доступность материалов
+                    value: 5
+                  - criterion:
+                      id: 5
+                      code: feedback
+                      name: Обратная связь преподавателей
+                    value: 3
+                assigned_employee_id: 1
+                created_at: 2026-11-27T03:00:00Z
+                updated_at: 2026-11-27T03:05:00Z
+              changedFields:
+                - status_id
+                - priority_id
+                - assigned_employee_id
+              previousStatusId: 1
+    processingFailed:
+      name: feedback.processing.failed
+      title: Обработка сообщения завершилась ошибкой
+      contentType: application/json
+      correlationId:
+        location: $message.header#/traceId
+      headers:
+        $ref: "#/components/schemas/FailureHeaders"
+      payload:
+        $ref: "#/components/schemas/ProcessingFailed"
+      bindings:
+        kafka:
+          bindingVersion: 0.5.0
+          key:
+            type: string
+            pattern: ^([1-9][0-9]*|feedback\.events\.v1:[0-9]+:[0-9]+)$
+            description: Исходный feedbackId; при повреждённом ключе originalTopic:partition:offset.
+      examples:
+        - name: feedback.processing.failed
+          summary: Обработка сообщения завершилась ошибкой
+          headers:
+            traceId: 55d45ced-c25b-4ff4-9ab6-a63ce4e99002
+            contentType: application/json
+            producer: feedback-bi-consumer
+            schemaVersion: "1"
+          payload:
+            eventId: fd596809-a062-4d27-b75e-dc2dddc71003
+            eventType: feedback.processing.failed
+            occurredAt: 2026-11-27T03:05:02Z
+            version: 1
+            data:
+              originalTopic: feedback.events.v1
+              originalPartition: 1
+              originalOffset: "42"
+              originalKeyBase64: MTAy
+              originalHeaders:
+                - name: traceId
+                  valueBase64: NTVkNDVjZWQtYzI1Yi00ZmY0LTlhYjYtYTYzY2U0ZTk5MDAy
+                - name: contentType
+                  valueBase64: YXBwbGljYXRpb24vanNvbg==
+                - name: producer
+                  valueBase64: ZmVlZGJhY2stb3V0Ym94LXJlbGF5
+                - name: schemaVersion
+                  valueBase64: MQ==
+              originalValueBase64: eyJldmVudElkIjoiZmQ1OTY4MDktYTA2Mi00ZDI3LWI3NWUtZGMyZGRkYzcxMDAyIiwiZXZlbnRUeXBlIjoiZmVlZGJhY2sudXBkYXRlZCIsIm9jY3VycmVkQXQiOiIyMDI2LTExLTI3VDAzOjA1OjAwWiIsInZlcnNpb24iOjEsImRhdGEiOnsiZmVlZGJhY2tJZCI6MTAyLCJhZ2dyZWdhdGVWZXJzaW9uIjoyLCJmZWVkYmFjayI6eyJpZCI6MTAyLCJwdWJsaWNfbnVtYmVyIjoiRkItMjAyNi0wMDAxMDIiLCJzdGF0dXMiOnsiaWQiOjIsImNvZGUiOiJpbl9yZXZpZXciLCJuYW1lIjoi0J3QsCDRgNCw0YHRgdC80L7RgtGA0LXQvdC40LgifSwiY2F0ZWdvcnkiOnsiaWQiOjEsImNvZGUiOiJlZHVjYXRpb24iLCJuYW1lIjoi0J7QsdGA0LDQt9C+0LLQsNGC0LXQu9GM0L3QsNGPINC/0YDQvtCz0YDQsNC80LzQsCJ9LCJwcmlvcml0eSI6eyJpZCI6MiwiY29kZSI6ImhpZ2giLCJuYW1lIjoi0J/QvtCy0YvRiNC10L3QvdGL0LkifSwiZGlyZWN0aW9uIjp7ImlkIjoxLCJjb2RlIjoiMDkuMDMuMDMiLCJuYW1lIjoi0J/RgNC40LrQu9Cw0LTQvdCw0Y8g0LjQvdGE0L7RgNC80LDRgtC40LrQsCJ9LCJjb3Vyc2UiOnsiaWQiOjMsImNvZGUiOiJjb3Vyc2VfMyIsIm5hbWUiOiIzINC60YPRgNGBIn0sInN0dWR5X2Zvcm0iOnsiaWQiOjEsImNvZGUiOiJmdWxsX3RpbWUiLCJuYW1lIjoi0J7Rh9C90LDRjyJ9LCJpc19tYXN0ZXIiOmZhbHNlLCJucHMiOjExLCJucHNfY2F0ZWdvcnkiOnsiaWQiOjIsImNvZGUiOiJwYXNzaXZlIiwibmFtZSI6ItCd0LXQudGC0YDQsNC7In0sInJhdGluZ3MiOlt7ImNyaXRlcmlvbiI6eyJpZCI6MSwiY29kZSI6ImNvbnRlbnQiLCJuYW1lIjoi0KHQvtC00LXRgNC20LDQvdC40LUg0LTQuNGB0YbQuNC/0LvQuNC9In0sInZhbHVlIjo1fSx7ImNyaXRlcmlvbiI6eyJpZCI6MiwiY29kZSI6InRlYWNoaW5nIiwibmFtZSI6ItCa0LDRh9C10YHRgtCy0L4g0L/RgNC10L/QvtC00LDQstCw0L3QuNGPIn0sInZhbHVlIjo0fSx7ImNyaXRlcmlvbiI6eyJpZCI6MywiY29kZSI6InByYWN0aWNlIiwibmFtZSI6ItCf0YDQsNC60YLQuNGH0LXRgdC60LDRjyDQvdCw0L/RgNCw0LLQu9C10L3QvdC+0YHRgtGMIn0sInZhbHVlIjo0fSx7ImNyaXRlcmlvbiI6eyJpZCI6NCwiY29kZSI6Im1hdGVyaWFscyIsIm5hbWUiOiLQlNC+0YHRgtGD0L/QvdC+0YHRgtGMINC80LDRgtC10YDQuNCw0LvQvtCyIn0sInZhbHVlIjo1fSx7ImNyaXRlcmlvbiI6eyJpZCI6NSwiY29kZSI6ImZlZWRiYWNrIiwibmFtZSI6ItCe0LHRgNCw0YLQvdCw0Y8g0YHQstGP0LfRjCDQv9GA0LXQv9C+0LTQsNCy0LDRgtC10LvQtdC5In0sInZhbHVlIjozfV0sImFzc2lnbmVkX2VtcGxveWVlX2lkIjoxLCJjcmVhdGVkX2F0IjoiMjAyNi0xMS0yN1QwMzowMDowMFoiLCJ1cGRhdGVkX2F0IjoiMjAyNi0xMS0yN1QwMzowNTowMFoifSwiY2hhbmdlZEZpZWxkcyI6WyJzdGF0dXNfaWQiLCJwcmlvcml0eV9pZCIsImFzc2lnbmVkX2VtcGxveWVlX2lkIl0sInByZXZpb3VzU3RhdHVzSWQiOjF9fQ==
+              originalEventId: fd596809-a062-4d27-b75e-dc2dddc71002
+              consumerGroup: feedback-bi-v1
+              errorCode: SCHEMA_VALIDATION
+              errorMessage: Поле data.feedback.nps должно находиться в диапазоне 0–10.
+              attempts: 1
+              firstFailedAt: 2026-11-27T03:05:02Z
+  schemas:
+    EventHeaders:
+      type: object
+      additionalProperties: false
+      required:
+        - traceId
+        - contentType
+        - producer
+        - schemaVersion
+      properties:
+        traceId:
+          type: string
+          format: uuid
+        contentType:
+          type: string
+          const: application/json
+        producer:
+          type: string
+          const: feedback-outbox-relay
+        schemaVersion:
+          type: string
+          const: "1"
+    FailureHeaders:
+      type: object
+      additionalProperties: false
+      required:
+        - traceId
+        - contentType
+        - producer
+        - schemaVersion
+      properties:
+        traceId:
+          type: string
+          format: uuid
+        contentType:
+          type: string
+          const: application/json
+        producer:
+          type: string
+          enum:
+            - feedback-bi-consumer
+            - feedback-notification-consumer
+        schemaVersion:
+          type: string
+          const: "1"
+    DictionaryRef:
+      type: object
+      additionalProperties: false
+      required:
+        - id
+        - code
+        - name
+      properties:
+        id:
+          type: integer
+          minimum: 1
+        code:
+          type: string
+          minLength: 1
+          maxLength: 100
+        name:
+          type: string
+          minLength: 1
+          maxLength: 200
+    Rating:
+      type: object
+      additionalProperties: false
+      required:
+        - criterion
+        - value
+      properties:
+        criterion:
+          $ref: "#/components/schemas/DictionaryRef"
+        value:
+          type: integer
+          minimum: 1
+          maximum: 5
+    FeedbackSnapshot:
+      type: object
+      additionalProperties: false
+      required:
+        - id
+        - public_number
+        - status
+        - category
+        - priority
+        - direction
+        - course
+        - study_form
+        - is_master
+        - nps
+        - nps_category
+        - ratings
+        - assigned_employee_id
+        - created_at
+        - updated_at
+      properties:
+        id:
+          type: integer
+          minimum: 1
+        public_number:
+          type: string
+          pattern: ^FB-[0-9]{4}-[0-9]{6,}$
+        status:
+          $ref: "#/components/schemas/DictionaryRef"
+        category:
+          $ref: "#/components/schemas/DictionaryRef"
+        priority:
+          $ref: "#/components/schemas/DictionaryRef"
+        direction:
+          $ref: "#/components/schemas/DictionaryRef"
+        course:
+          $ref: "#/components/schemas/DictionaryRef"
+        study_form:
+          $ref: "#/components/schemas/DictionaryRef"
+        is_master:
+          type: boolean
+        nps:
+          type: integer
+          minimum: 0
+          maximum: 10
+        nps_category:
+          $ref: "#/components/schemas/DictionaryRef"
+        ratings:
+          type: array
+          minItems: 5
+          maxItems: 5
+          items:
+            $ref: "#/components/schemas/Rating"
+        assigned_employee_id:
+          type:
+            - integer
+            - "null"
+          minimum: 1
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+      description: Снимок данных для аналитики. Источник — ресурс Feedback из ЛР5. ФИО, respondent и свободный текст
+        improvements не передаются. Идентификаторы критериев должны быть различны; NPS-категория должна
+        соответствовать nps.
+    CreatedData:
+      type: object
+      additionalProperties: false
+      required:
+        - feedbackId
+        - aggregateVersion
+        - feedback
+      properties:
+        feedbackId:
+          type: integer
+          minimum: 1
+        aggregateVersion:
+          type: integer
+          const: 1
+        feedback:
+          $ref: "#/components/schemas/FeedbackSnapshot"
+      description: feedbackId совпадает с feedback.id, ключ Kafka равен строковому feedbackId.
+    UpdatedData:
+      type: object
+      additionalProperties: false
+      required:
+        - feedbackId
+        - aggregateVersion
+        - feedback
+        - changedFields
+      properties:
+        feedbackId:
+          type: integer
+          minimum: 1
+        aggregateVersion:
+          type: integer
+          minimum: 2
+        feedback:
+          $ref: "#/components/schemas/FeedbackSnapshot"
+        changedFields:
+          type: array
+          minItems: 1
+          uniqueItems: true
+          items:
+            type: string
+            enum:
+              - status_id
+              - category_id
+              - priority_id
+              - assigned_employee_id
+              - improvements
+        previousStatusId:
+          type: integer
+          minimum: 1
+      description: Полный актуальный снимок после PATCH. aggregateVersion увеличивается на 1 только при фактическом
+        изменении. Для status_id указывается previousStatusId. Полный снимок позволяет BI применить более
+        новую версию без запроса REST.
+      allOf:
+        - if:
+            properties:
+              changedFields:
+                contains:
+                  const: status_id
+          then:
+            required:
+              - previousStatusId
+    FeedbackCreated:
+      type: object
+      additionalProperties: false
+      required:
+        - eventId
+        - eventType
+        - occurredAt
+        - version
+        - data
+      properties:
+        eventId:
+          type: string
+          format: uuid
+        eventType:
+          type: string
+          const: feedback.created
+        occurredAt:
+          type: string
+          format: date-time
+        version:
+          type: integer
+          const: 1
+        data:
+          $ref: "#/components/schemas/CreatedData"
+    FeedbackUpdated:
+      type: object
+      additionalProperties: false
+      required:
+        - eventId
+        - eventType
+        - occurredAt
+        - version
+        - data
+      properties:
+        eventId:
+          type: string
+          format: uuid
+        eventType:
+          type: string
+          const: feedback.updated
+        occurredAt:
+          type: string
+          format: date-time
+        version:
+          type: integer
+          const: 1
+        data:
+          $ref: "#/components/schemas/UpdatedData"
+    OriginalHeader:
+      type: object
+      additionalProperties: false
+      required:
+        - name
+        - valueBase64
+      properties:
+        name:
+          type: string
+        valueBase64:
+          type:
+            - string
+            - "null"
+          description: Исходные байты значения header в Base64; null сохраняет null.
+    FailureData:
+      type: object
+      additionalProperties: false
+      required:
+        - originalTopic
+        - originalPartition
+        - originalOffset
+        - originalKeyBase64
+        - originalHeaders
+        - originalValueBase64
+        - originalEventId
+        - consumerGroup
+        - errorCode
+        - errorMessage
+        - attempts
+        - firstFailedAt
+      properties:
+        originalTopic:
+          type: string
+          const: feedback.events.v1
+        originalPartition:
+          type: integer
+          minimum: 0
+        originalOffset:
+          type: string
+          pattern: ^(0|[1-9][0-9]*)$
+        originalKeyBase64:
+          type:
+            - string
+            - "null"
+        originalHeaders:
+          type: array
+          items:
+            $ref: "#/components/schemas/OriginalHeader"
+        originalValueBase64:
+          type:
+            - string
+            - "null"
+          description: Точные исходные байты, включая невалидный JSON; Base64 не является шифрованием.
+        originalEventId:
+          type:
+            - string
+            - "null"
+          format: uuid
+        consumerGroup:
+          type: string
+          enum:
+            - feedback-bi-v1
+            - feedback-notifications-v1
+        errorCode:
+          type: string
+          enum:
+            - SCHEMA_VALIDATION
+            - UNSUPPORTED_VERSION
+            - BUSINESS_MAPPING
+            - PROCESSING_FAILED
+        errorMessage:
+          type: string
+          minLength: 1
+          maxLength: 1000
+        attempts:
+          type: integer
+          minimum: 1
+          maximum: 4
+        firstFailedAt:
+          type: string
+          format: date-time
+    ProcessingFailed:
+      type: object
+      additionalProperties: false
+      required:
+        - eventId
+        - eventType
+        - occurredAt
+        - version
+        - data
+      properties:
+        eventId:
+          type: string
+          format: uuid
+        eventType:
+          type: string
+          const: feedback.processing.failed
+        occurredAt:
+          type: string
+          format: date-time
+        version:
+          type: integer
+          const: 1
+        data:
+          $ref: "#/components/schemas/FailureData"
+x-delivery-guarantee:
+  mode: at-least-once
+  outbox: Отзыв, aggregateVersion и outbox-запись с неизменным eventId фиксируются одной транзакцией БД. Relay
+    сохраняет порядок по feedbackId, помечает запись опубликованной только после подтверждения Kafka. Повтор
+    после сбоя сохраняет eventId и key.
+  deduplication: BI сохраняет уникальный eventId и историю в одной транзакции; актуальный снимок обновляет
+    только при более новой aggregateVersion. Notification Worker сохраняет задания с уникальным eventId до
+    commit offset. Идемпотентность Kafka не равна exactly-once для BI или почты.
+  commit: Фиксируется следующий offset только после успеха всех предшествующих записей этой партиции. При ошибке
+    публикации DLQ исходный offset не фиксируется.
+x-producer-settings:
+  acks: all
+  enable.idempotence: true
+  retries: 2147483647
+  max.in.flight.requests.per.connection: 5
+  delivery.timeout.ms: 120000
+  request.timeout.ms: 30000
+  linger.ms: 5
+  compression.type: zstd
+  max.request.size: 2097152
+x-consumer-settings:
+  feedback-bi-v1:
+    client: feedback-bi-consumer
+    owner: BI-система
+    enable.auto.commit: false
+    auto.offset.reset: earliest
+    isolation.level: read_committed
+    max.poll.records: 100
+    max.poll.interval.ms: 300000
+    subscriptions:
+      - feedback.events.v1
+    deadLetterTopic: feedback.events.v1.bi-dlq
+    offsetCommit: После транзакции витрины и регистрации eventId; либо после подтверждённой записи в собственную DLQ.
+  feedback-notifications-v1:
+    client: feedback-notification-consumer
+    owner: Сервис уведомлений
+    enable.auto.commit: false
+    auto.offset.reset: earliest
+    isolation.level: read_committed
+    max.poll.records: 20
+    max.poll.interval.ms: 300000
+    subscriptions:
+      - feedback.events.v1
+    deadLetterTopic: feedback.events.v1.notifications-dlq
+    offsetCommit: После сохранения задания уведомления с уникальным eventId; либо после подтверждённой записи в
+      собственную DLQ.
+  feedback-bi-dlq-review-v1:
+    client: feedback-bi-dlq-review
+    owner: Сопровождение BI
+    enable.auto.commit: false
+    auto.offset.reset: earliest
+    isolation.level: read_committed
+    max.poll.records: 20
+    max.poll.interval.ms: 300000
+    subscriptions:
+      - feedback.events.v1.bi-dlq
+    offsetCommit: После регистрации инцидента в журнале разбора; обработка DLQ не создаёт следующую DLQ.
+  feedback-notifications-dlq-review-v1:
+    client: feedback-notifications-dlq-review
+    owner: Сопровождение уведомлений
+    enable.auto.commit: false
+    auto.offset.reset: earliest
+    isolation.level: read_committed
+    max.poll.records: 20
+    max.poll.interval.ms: 300000
+    subscriptions:
+      - feedback.events.v1.notifications-dlq
+    offsetCommit: После регистрации инцидента в журнале разбора; обработка DLQ не создаёт следующую DLQ.
+x-retry-policy:
+  attempts: 4
+  delaysSeconds:
+    - 1
+    - 5
+    - 30
+  scheduling: На время повтора исходная партиция приостанавливается. Цикл poll продолжает работать; уже
+    выбранные записи удерживаются в ограниченной очереди и обрабатываются по порядку, offset не фиксируется за
+    незавершённой записью.
+  nonRetryable:
+    - SCHEMA_VALIDATION
+    - UNSUPPORTED_VERSION
+  recordFailure: После исчерпания трёх повторов — собственная DLQ. При заведомо невалидной схеме — DLQ без
+    бесполезных повторов.
+  infrastructureOutage: При общем сбое БД или брокера партиции приостанавливаются, poll продолжается для
+    поддержки членства в группе, offset не фиксируется. Корректные сообщения не массово отправляются в DLQ.
+  replay: После исправления запись возвращается в обработчик только целевой группы; исходные eventId и
+    aggregateVersion сохраняются. Публикация в общий топик без необходимости не выполняется. Отложенное
+    событие не должно откатывать актуальную витрину.
+x-reporting:
+  timeZone: Asia/Novosibirsk
+  dailyRun: 08:00
+  reportingPeriod: Предыдущие календарные сутки, срез состояния на конец суток.
+  ingestion: Непрерывно, независимо от времени подготовки отчёта.
+  metrics:
+    - Число новых отзывов
+    - Статусы на конец суток
+    - NPS
+    - Средние оценки по критериям
+    - Разрезы по направлению, курсу и форме обучения
+  readiness: Проверяются lag консьюмера, задержка outbox, незакрытые DLQ и пропуски aggregateVersion. При
+    проблемах отчёт помечается неполным и пересчитывается после догрузки.
+  warehouseRetentionDays: 400
+  recovery: earliest восстанавливает только доступные 30 суток. Более старые данные восстанавливаются из истории
+    BI или согласованного снимка БД с версиями, а не только из Kafka.
+x-contract-rules:
+  - Ключ Kafka равен строковому data.feedbackId; data.feedback.id совпадает с feedbackId.
+  - "Пять criterion.id различны. NPS-категория соответствует nps: 0–6 detractor, 7–8 passive, 9–10 promoter."
+  - Изменение версии формата с несовместимыми полями требует нового топика v2. В v1 не добавляются поля,
+    нарушающие additionalProperties=false.
+  - "Количество партиций потока v1 фиксировано: 3. Изменение числа партиций требует управляемой миграции, так
+    как маршрутизация существующего ключа может измениться."
+  - Headers передаются как нативные Kafka headers в UTF-8; Kafka value — только payload. Обёртка
+    {key,headers,payload} в JSON-файлах служит представлением записи, а не дополнительным Kafka value.
+  - DLQ сохраняет исходные key, headers и value в Base64; доступ ограничивается ACL. Base64 не скрывает
+    содержимое.
